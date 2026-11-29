@@ -12,4 +12,6 @@ export * from './taon-direct-messages.component'; // @browser
 export * from './taon-messenger.controller'; // @browser
 export * from './taon-messenger-api.service'; // @browser
 export * from './taon-messenger-backoffice.component'; // @browser
+export * from './taon-attachment-preview.component'; // @browser
+export * from './taon-user-profile.component'; // @browser
 export default {};

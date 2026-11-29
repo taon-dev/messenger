@@ -1,3 +1,4 @@
+//#region imports
 import {
   Column,
   CreateDateColumn,
@@ -8,6 +9,7 @@ import {
   TaonEntity,
   UpdateDateColumn,
 } from 'taon/src';
+//#endregion
 
 @TaonEntity({
   className: 'TaonDirectMessageEntity',

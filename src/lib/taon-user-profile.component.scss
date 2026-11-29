@@ -1,0 +1,44 @@
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7d5e5;
+  color: #25131d;
+  font-weight: 700;
+}
+
+.profile-header > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-header > div span {
+  opacity: 0.68;
+}
+
+.profile-fields {
+  display: grid;
+  gap: 6px;
+}
+
+.profile-field {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  padding: 8px 0;
+}
+
+.profile-field > span {
+  opacity: 0.68;
+}

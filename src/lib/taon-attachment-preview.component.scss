@@ -1,0 +1,59 @@
+.attachment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  opacity: 0.68;
+  font-size: 0.82rem;
+}
+
+.preview-area {
+  display: grid;
+  min-height: 300px;
+  max-height: 70vh;
+  place-items: center;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--mat-app-surface-color);
+}
+
+.preview-area img,
+.preview-area video,
+.preview-area embed,
+.preview-area iframe {
+  max-width: 100%;
+  max-height: 70vh;
+  border: 0;
+}
+
+.preview-area embed,
+.preview-area pre {
+  width: 100%;
+  min-height: 500px;
+}
+
+.preview-area pre {
+  box-sizing: border-box;
+  margin: 0;
+  overflow: auto;
+  padding: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.unsupported {
+  display: grid;
+  min-height: 300px;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  opacity: 0.68;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 10px;
+}

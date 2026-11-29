@@ -1,0 +1,143 @@
+<mat-card class="messenger-shell">
+  <div class="messenger-heading">
+    <div>
+      <h1>Messages</h1>
+      <p>Manage conversations with your clients</p>
+    </div>
+  </div>
+
+  <div class="messenger-layout" [class.mobile-conversation]="showConversation">
+    <aside class="conversation-list">
+      <h2>Conversations</h2>
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [(ngModel)]="search" placeholder="Search clients..." />
+      </mat-form-field>
+
+      <div class="conversation-list-inner">
+        @for (conversation of filteredConversations(); track conversation.id) {
+          <div
+            class="conversation-item"
+            [class.selected]="selected()?.id === conversation.id"
+            role="button"
+            tabindex="0"
+            (click)="open(conversation)"
+            (keydown.enter)="open(conversation)"
+            (keydown.space)="open(conversation); $event.preventDefault()">
+            <span class="avatar">C{{ conversation.clientId }}</span>
+            <span class="conversation-copy">
+              <strong>{{ clientName(conversation) }}</strong>
+              <span>{{ conversation.lastMessagePreview || 'No messages yet.' }}</span>
+            </span>
+            <span class="conversation-meta">
+              <time>{{ conversation.updatedAt | date:'HH:mm' }}</time>
+              @if (conversation.unread) {
+                <span class="unread-badge">Unread</span>
+              }
+            </span>
+          </div>
+        } @empty {
+          <div class="empty-state">
+            <mat-icon>forum</mat-icon>
+            <span>No conversations found.</span>
+          </div>
+        }
+      </div>
+    </aside>
+
+    <section class="conversation-panel">
+      @if (selected(); as conversation) {
+        <header class="conversation-header">
+          <button
+            mat-icon-button
+            type="button"
+            class="back-button"
+            matTooltip="Back to conversations"
+            (click)="closeConversation()">
+            <mat-icon>arrow_back</mat-icon>
+          </button>
+          <span class="avatar large">C{{ conversation.clientId }}</span>
+          <div class="header-copy">
+            <strong>{{ clientName(conversation) }}</strong>
+            @if (conversation.clientUsername) {
+              <span>@{{ conversation.clientUsername }}</span>
+            } @else {
+              <span>Client conversation</span>
+            }
+          </div>
+        </header>
+
+        <div class="messages">
+          @if (loading()) {
+            <div class="loading-state">
+              <mat-progress-spinner diameter="32" mode="indeterminate"></mat-progress-spinner>
+            </div>
+          }
+          @for (message of messages(); track message.id) {
+            <div
+              class="message-row"
+              [class.outgoing]="message.senderType === 'administrator'">
+              <div class="message-author">
+                <button type="button" class="identity-link" (click)="openUserProfile(message)">
+                  {{ message.senderName || (message.senderType === 'administrator' ? 'Agency team' : 'Client') }}
+                </button>
+                <time>{{ message.createdAt | date:'HH:mm' }}</time>
+              </div>
+              @if (message.content) {
+                <div class="message-bubble">{{ message.content }}</div>
+              }
+              @for (attachment of message.attachments || []; track attachment.id) {
+                <button
+                  type="button"
+                  class="attachment-link"
+                  (click)="openAttachment(attachment)">
+                  <mat-icon>attach_file</mat-icon>
+                  {{ attachment.fileName }}
+                  <mat-icon>open_in_new</mat-icon>
+                </button>
+              }
+            </div>
+          } @empty {
+            @if (!loading()) {
+              <div class="empty-state">
+                <mat-icon>chat_bubble_outline</mat-icon>
+                <span>No messages yet.</span>
+              </div>
+            }
+          }
+        </div>
+
+        <div class="composer">
+          @for (attachment of pendingAttachments(); track attachment.key) {
+            <div class="pending-attachment">
+              <mat-icon>attach_file</mat-icon>
+              <span>{{ attachment.fileName || attachment.originalFileName || attachment.key }}</span>
+              <button mat-icon-button type="button" matTooltip="Remove attachment" (click)="removePendingAttachment(attachment)">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          }
+          <textarea matInput [(ngModel)]="draft" rows="3" placeholder="Write a message..."></textarea>
+          <div class="composer-actions">
+            <label mat-icon-button matTooltip="Attach files" aria-label="Attach files">
+              <mat-icon>attach_file</mat-icon>
+              <input type="file" multiple (change)="selectAttachments($event)" />
+            </label>
+            <button
+              mat-flat-button
+              [disabled]="sending() || (!draft.trim() && !pendingAttachments().length)"
+              (click)="send()">
+              <mat-icon>send</mat-icon>
+              {{ sending() ? 'Sending...' : 'Send message' }}
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="empty-state panel-empty">
+          <mat-icon>forum</mat-icon>
+          <span>Select a conversation.</span>
+        </div>
+      }
+    </section>
+  </div>
+</mat-card>

@@ -1,0 +1,106 @@
+//#region imports
+import { DecimalPipe } from '@angular/common';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+//#endregion
+
+export interface TaonAttachmentPreviewData {
+  fileName: string;
+  fileType?: string | null;
+  mimeType?: string | null;
+  sizeBytes?: number | null;
+  authorName?: string | null;
+  downloadUrl: string;
+  previewUrl?: string | null;
+}
+
+@Component({
+  selector: 'taon-attachment-preview',
+  standalone: true,
+  imports: [DecimalPipe, MatDialogModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, MatTooltipModule],
+  templateUrl: './taon-attachment-preview.component.html',
+  styleUrl: './taon-attachment-preview.component.scss',
+})
+export class TaonAttachmentPreviewDialogComponent implements OnInit {
+  readonly data = inject<TaonAttachmentPreviewData>(MAT_DIALOG_DATA);
+
+  readonly dialogRef = inject(MatDialogRef<TaonAttachmentPreviewDialogComponent>);
+
+  private readonly sanitizer = inject(DomSanitizer);
+
+  readonly loading = signal(false);
+
+  readonly error = signal<string | null>(null);
+
+  readonly textContent = signal('');
+
+  zoom = 100;
+
+  ngOnInit() {
+    if (this.previewKind === 'text') void this.loadText();
+  }
+
+  get previewKind(): 'image' | 'video' | 'audio' | 'pdf' | 'text' | 'unsupported' {
+    const mime = (this.data.mimeType || '').toLowerCase();
+    if (mime.startsWith('image/') && !mime.includes('svg')) return 'image';
+    if (mime.startsWith('video/')) return 'video';
+    if (mime.startsWith('audio/')) return 'audio';
+    if (mime === 'application/pdf') return 'pdf';
+    if (mime.startsWith('text/') || /\.(txt|csv|log|json)$/i.test(this.data.fileName)) return 'text';
+    return 'unsupported';
+  }
+
+  get previewResourceUrl(): SafeResourceUrl {
+    const url = this.data.previewUrl || this.data.downloadUrl;
+    const parsedUrl = new URL(url, window.location.origin);
+    if (
+      parsedUrl.origin !== window.location.origin ||
+      !/^\/Taon(?:DirectMessage|ClientProject)AttachmentController\/download$/.test(
+        parsedUrl.pathname,
+      )
+    ) {
+      throw new Error('Attachment preview URL is not authorized.');
+    }
+    return this.sanitizer.bypassSecurityTrustResourceUrl(parsedUrl.toString());
+  }
+
+  private async loadText() {
+    this.loading.set(true);
+    this.error.set(null);
+    try {
+      const url = new URL(
+        this.data.previewUrl || this.data.downloadUrl,
+        window.location.origin,
+      );
+      if (url.origin !== window.location.origin)
+        throw new Error('Text preview must use the current origin.');
+      const response = await fetch(url, { credentials: 'same-origin' });
+      if (!response.ok)
+        throw new Error(`Text preview failed with status ${response.status}.`);
+      this.textContent.set(await response.text());
+    } catch (error) {
+      this.error.set(
+        error instanceof Error ? error.message : 'Unable to preview this file.',
+      );
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  zoomIn() {
+    this.zoom = Math.min(200, this.zoom + 25);
+  }
+
+  zoomOut() {
+    this.zoom = Math.max(50, this.zoom - 25);
+  }
+
+  close() {
+    this.dialogRef.close();
+  }
+}

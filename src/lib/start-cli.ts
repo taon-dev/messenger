@@ -1,7 +1,11 @@
+//#region imports
+
 //#region tnp-helpers cli template
 import { UtilsJson } from 'tnp-core/src';
 import { Helpers, BaseCommandLineFeature } from 'tnp-helpers/src';
 import { BaseProject, BaseStartConfig } from 'tnp-helpers/src'; // @backend
+//#endregion
+
 //#endregion
 
 //#region CLI / global scope
@@ -100,6 +104,7 @@ export async function startCli(
     },
   });
   //#endregion
+
   //#endregion
 }
 

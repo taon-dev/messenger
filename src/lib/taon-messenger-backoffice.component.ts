@@ -1,81 +1,59 @@
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+//#region imports
+import { DatePipe } from '@angular/common';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { catchError, EMPTY, of, Subject, switchMap, timer } from 'rxjs';
 
 import type { TaonDirectConversationEntity } from './taon-direct-conversation.entity';
 import type { TaonDirectMessageEntity } from './taon-direct-message.entity';
 import { TaonMessengerApiService } from './taon-messenger-api.service';
+import { TaonAttachmentPreviewDialogComponent } from './taon-attachment-preview.component';
+import { TaonUserProfileDialogComponent } from './taon-user-profile.component';
+//#endregion
+
+type TaonConversationSummary = TaonDirectConversationEntity & {
+  clientName?: string | null;
+  clientUsername?: string | null;
+  lastMessagePreview?: string | null;
+  unread?: boolean;
+};
 
 @Component({
   selector: 'taon-messenger-backoffice',
   standalone: true,
   imports: [
+    DatePipe,
     MatCardModule,
     MatListModule,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
+    MatIconModule,
+    MatTooltipModule,
+    MatProgressSpinnerModule,
+    MatDialogModule,
+    MatSnackBarModule,
     FormsModule,
   ],
-  template: `
-    <div class="grid md:grid-cols-[280px_1fr] gap-4">
-      <mat-card>
-        <mat-card-title class="p-4">Rozmowy</mat-card-title>
-        <mat-nav-list>
-          @for (conversation of conversations(); track conversation.id) {
-            <button
-              mat-list-item
-              (click)="open(conversation)">
-              Klient #{{ conversation.clientId }}
-              <small>{{ conversation.updatedAt }}</small>
-            </button>
-          }
-        </mat-nav-list>
-      </mat-card>
-      <mat-card>
-        @if (selected()) {
-          <mat-card-title class="p-4">Klient #{{ selected()!.clientId }}</mat-card-title>
-          <mat-card-content>
-            @for (message of messages(); track message.id) {
-              <div>
-                <strong
-                  >{{
-                    message.senderType === 'administrator'
-                      ? 'Taon Agency'
-                      : 'Klient'
-                  }}:</strong
-                >
-                {{ message.content }}
-              </div>
-            }
-            <mat-form-field class="w-full">
-              <textarea
-                matInput
-                [(ngModel)]="draft"
-                rows="3"></textarea>
-            </mat-form-field>
-            <button
-              mat-flat-button
-              (click)="send()">
-              Wyślij
-            </button>
-          </mat-card-content>
-        } @else {
-          <mat-card-content>Wybierz rozmowę.</mat-card-content>
-        }
-      </mat-card>
-    </div>
-  `,
+  templateUrl: './taon-messenger-backoffice.component.html',
+  styleUrl: './taon-messenger-backoffice.component.scss',
   providers: [TaonMessengerApiService],
 })
-export class TaonMessengerBackofficeComponent implements OnInit, OnDestroy {
+export class TaonMessengerBackofficeComponent implements OnInit {
   private readonly api = inject(TaonMessengerApiService);
 
-  readonly conversations = signal<TaonDirectConversationEntity[]>([]);
+  readonly conversations = signal<TaonConversationSummary[]>([]);
 
   readonly selected = signal<TaonDirectConversationEntity | null>(null);
 
@@ -83,22 +61,132 @@ export class TaonMessengerBackofficeComponent implements OnInit, OnDestroy {
 
   draft = '';
 
-  private timer?: ReturnType<typeof setInterval>;
+  readonly pendingAttachments = signal<any[]>([]);
 
-  async ngOnInit() {
-    this.conversations.set(await this.api.conversations());
-    this.timer = setInterval(() => void this.refresh(), 5000);
+  readonly sending = signal(false);
+
+  readonly loading = signal(true);
+
+  search = '';
+
+  showConversation = false;
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  private readonly dialog = inject(MatDialog);
+
+  private readonly snackBar = inject(MatSnackBar);
+
+  private readonly selectedConversation$ = new Subject<TaonConversationSummary | null>();
+
+  ngOnInit() {
+    this.api
+      .conversations$()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(items => {
+        this.conversations.set(items);
+        this.loading.set(false);
+      });
+    this.selectedConversation$
+      .pipe(
+        switchMap(conversation =>
+          conversation
+            ? timer(5000, 5000).pipe(
+                switchMap(() =>
+                  this.api
+                    .messages$(
+                      conversation.id,
+                      this.messages().at(-1)?.cursor || 0,
+                    )
+                    .pipe(
+                      catchError(() => of([] as TaonDirectMessageEntity[])),
+                    ),
+                ),
+              )
+            : EMPTY,
+        ),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(newer => {
+        if (newer.length) {
+          this.messages.update(items => [...items, ...newer]);
+          const conversation = this.selected();
+          const latest = newer.at(-1);
+          if (conversation && latest)
+            void this.api.markRead(conversation.id, latest.cursor);
+        }
+      });
   }
 
-  ngOnDestroy() {
-    if (this.timer) clearInterval(this.timer);
-  }
-
-  async open(conversation: TaonDirectConversationEntity) {
+  async open(conversation: TaonConversationSummary) {
     this.selected.set(conversation);
+    this.selectedConversation$.next(conversation);
+    this.showConversation = true;
+    this.loading.set(true);
     this.messages.set([]);
-    await this.refresh();
-    await this.api.markRead(conversation.id);
+    this.pendingAttachments.set([]);
+    try {
+      await this.refresh();
+      const readCursor = this.messages().at(-1)?.cursor || 0;
+      await this.api.markRead(conversation.id, readCursor);
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  filteredConversations(): TaonDirectConversationEntity[] {
+    const query = this.search.trim().toLowerCase();
+    if (!query) return this.conversations();
+    return this.conversations().filter(conversation =>
+      String(conversation.clientId).includes(query),
+    );
+  }
+
+  closeConversation() {
+    this.showConversation = false;
+    this.selected.set(null);
+    this.selectedConversation$.next(null);
+  }
+
+  clientName(conversation: TaonConversationSummary): string {
+    return conversation.clientName || `Client #${conversation.clientId}`;
+  }
+
+  openAttachment(attachment: any) {
+    this.dialog.open(TaonAttachmentPreviewDialogComponent, {
+      width: 'min(920px, 94vw)',
+      data: {
+        fileName: attachment.fileName,
+        mimeType: attachment.mimeType,
+        sizeBytes: attachment.sizeBytes,
+        downloadUrl:
+          '/TaonDirectMessageAttachmentController/download?key=' +
+          attachment.storageKey,
+        previewUrl:
+          '/TaonDirectMessageAttachmentController/download?key=' +
+          attachment.storageKey,
+      },
+    });
+  }
+
+  async openUserProfile(message: any) {
+    const conversation = this.selected();
+    if (!conversation) return;
+    try {
+      const profile = await this.api.userProfile(
+        message.senderId,
+        conversation.id,
+      );
+      this.dialog.open(TaonUserProfileDialogComponent, {
+        width: '520px',
+        data: profile,
+      });
+    } catch (error) {
+      console.error(error);
+      this.snackBar.open('Unable to load user profile.', 'Close', {
+        duration: 3000,
+      });
+    }
   }
 
   async refresh() {
@@ -109,12 +197,47 @@ export class TaonMessengerBackofficeComponent implements OnInit, OnDestroy {
     if (newer.length) this.messages.update(items => [...items, ...newer]);
   }
 
+  async markUnread(conversation: TaonDirectConversationEntity) {
+    await this.api.markUnread(conversation.id);
+  }
+
+  async selectAttachments(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const conversation = this.selected();
+    const files = Array.from(input.files || []);
+    if (!conversation || !files.length) return;
+    try {
+      const uploaded = await this.api.uploadAttachments(conversation.id, files);
+      this.pendingAttachments.update(items => [...items, ...uploaded]);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      input.value = '';
+    }
+  }
+
+  async removePendingAttachment(attachment: any) {
+    await this.api.removeAttachment(attachment.key);
+    this.pendingAttachments.update(items =>
+      items.filter(item => item.key !== attachment.key),
+    );
+  }
+
   async send() {
     const conversation = this.selected();
     const content = this.draft.trim();
-    if (!conversation || !content) return;
-    const sent = await this.api.send(conversation.id, content);
-    this.draft = '';
-    this.messages.update(items => [...items, sent]);
+    const keys = this.pendingAttachments().map(attachment => attachment.key);
+    if (!conversation || (!content && !keys.length) || this.sending()) return;
+    this.sending.set(true);
+    try {
+      const sent = await this.api.send(conversation.id, content, keys);
+      this.draft = '';
+      this.pendingAttachments.set([]);
+      this.messages.update(items => [...items, sent]);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      this.sending.set(false);
+    }
   }
 }

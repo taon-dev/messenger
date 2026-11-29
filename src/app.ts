@@ -31,17 +31,16 @@ import {
   provideRouter,
   Router,
   RouterLinkActive,
-  RouterModule,
   RouterOutlet,
-  ActivatedRoute,
-  Routes,
-  Route,
   withHashLocation,
   withComponentInputBinding,
 } from '@angular/router';
+import { RouterModule, ActivatedRoute, Routes, Route } from '@angular/router'; // @browser
 import { provideServiceWorker } from '@angular/service-worker';
-import { provideServerRendering, withRoutes } from '@angular/ssr';
-import { RenderMode, ServerRoute } from '@angular/ssr';
+import { provideServerRendering } from '@angular/ssr';
+import { withRoutes } from '@angular/ssr'; // @browser
+import { RenderMode } from '@angular/ssr';
+import { ServerRoute } from '@angular/ssr'; // @browser
 import Aura from '@primeng/themes/aura'; // @browser
 import { Translation, TranslationManager } from '@taon-dev/i18n/src';
 // TranslationManager.globalDefautlLanguageOverride = 'pl-PL';
@@ -53,7 +52,6 @@ import {
   TaonBaseContext,
   TAON_CONTEXT,
   EndpointContext,
-  TaonBaseAngularService,
   TaonEntity,
   StringColumn,
   TaonBaseAbstractEntity,
@@ -64,6 +62,7 @@ import {
   TaonBaseMigration,
   TaonContext,
 } from 'taon/src';
+import { TaonBaseAngularService } from 'taon/src'; // @browser
 import { TaonAdminService, TaonAdmin } from 'taon/src'; // @browser
 import { TaonStor } from 'taon-storage/src';
 import {
@@ -88,6 +87,7 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP, {
 //#endregion
 
 //#region messenger component
+
 //#region @browser
 @Component({
   selector: 'app-root',
@@ -322,6 +322,7 @@ export class MessengerApp implements OnInit {
   }
 }
 //#endregion
+
 //#endregion
 
 //#region  messenger api service
@@ -345,6 +346,7 @@ export class UserApiService extends TaonBaseAngularService {
 //#endregion
 
 //#region  messenger routes
+
 //#region @browser
 export const MessengerServerRoutes: ServerRoute[] = [
   {
@@ -373,9 +375,11 @@ export const MessengerClientRoutes: Routes = [
   // },
 ];
 //#endregion
+
 //#endregion
 
 //#region  messenger app configs
+
 //#region @browser
 export const MessengerAppConfig: ApplicationConfig = {
   providers: [
@@ -419,6 +423,7 @@ export const MessengerConfig = mergeApplicationConfig(
   MessengerServerConfig,
 );
 //#endregion
+
 //#endregion
 
 //#region  messenger entity
@@ -544,6 +549,7 @@ export const MessengerStartFunction = async (
   //#endregion
 
   //#region @backend
+
   //#region @esmRemove
   if (
     startParams?.onlyMigrationRun ||
@@ -552,12 +558,15 @@ export const MessengerStartFunction = async (
     process.exit(0);
   }
   //#endregion
+
   //#endregion
 
   //#region @backend
+
   //#region @esmRemove
   console.log(`Hello in NodeJs backend! os=${os.platform()}`);
   //#endregion
+
   //#endregion
 };
 //#endregion

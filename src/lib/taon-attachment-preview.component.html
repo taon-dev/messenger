@@ -1,0 +1,62 @@
+<h2 mat-dialog-title>{{ data.fileName }}</h2>
+<mat-dialog-content>
+  <div class="attachment-meta">
+    <span>{{ data.mimeType || data.fileType || 'Attachment' }}</span>
+    @if (data.sizeBytes) {
+      <span>{{ (data.sizeBytes / 1048576) | number:'1.1-1' }} MB</span>
+    }
+    @if (data.authorName) {
+      <span>Uploaded by {{ data.authorName }}</span>
+    }
+  </div>
+
+  <div class="preview-area">
+    @if (loading()) {
+      <mat-spinner diameter="36"></mat-spinner>
+    } @else if (error()) {
+      <div class="unsupported" role="alert">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ error() }}</span>
+      </div>
+    } @else {
+      @switch (previewKind) {
+        @case ('image') {
+          <img [src]="data.previewUrl || data.downloadUrl" [style.width.%]="zoom" alt="" />
+        }
+        @case ('video') {
+          <video [src]="data.previewUrl || data.downloadUrl" controls></video>
+        }
+        @case ('audio') {
+          <audio [src]="data.previewUrl || data.downloadUrl" controls></audio>
+        }
+        @case ('pdf') {
+          <embed [src]="previewResourceUrl" type="application/pdf" />
+        }
+        @case ('text') {
+          <pre>{{ textContent() }}</pre>
+        }
+        @default {
+          <div class="unsupported">
+            <mat-icon>archive</mat-icon>
+            <span>Preview is not available for this file type.</span>
+          </div>
+        }
+      }
+    }
+  </div>
+
+  @if (previewKind === 'image') {
+    <div class="zoom-controls">
+      <button mat-icon-button type="button" matTooltip="Zoom out" (click)="zoomOut()"><mat-icon>remove</mat-icon></button>
+      <span>{{ zoom }}%</span>
+      <button mat-icon-button type="button" matTooltip="Zoom in" (click)="zoomIn()"><mat-icon>add</mat-icon></button>
+    </div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-stroked-button type="button" (click)="close()">Close</button>
+  <a mat-flat-button [href]="data.downloadUrl" download>
+    <mat-icon>download</mat-icon>
+    Download file
+  </a>
+</mat-dialog-actions>
