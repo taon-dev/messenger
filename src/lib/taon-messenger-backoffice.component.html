@@ -2,16 +2,23 @@
   <div class="messenger-heading">
     <div>
       <h1>{{ t.gettext('Messages') }}</h1>
-            <p>{{ t.gettext('Manage conversations with your clients') }}</p>
+      <p>{{ t.gettext('Manage conversations with your clients') }}</p>
     </div>
   </div>
 
-  <div class="messenger-layout" [class.mobile-conversation]="showConversation">
+  <div
+    class="messenger-layout"
+    [class.mobile-conversation]="showConversation">
     <aside class="conversation-list">
       <h2>{{ t.gettext('Conversations') }}</h2>
-      <mat-form-field appearance="outline" class="search-field">
+      <mat-form-field
+        appearance="outline"
+        class="search-field">
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput [(ngModel)]="search" [placeholder]="t.gettext('Search clients...')" />
+        <input
+          matInput
+          [(ngModel)]="search"
+          [placeholder]="t.gettext('Search clients...')" />
       </mat-form-field>
 
       <div class="conversation-list-inner">
@@ -27,10 +34,12 @@
             <span class="avatar">C{{ conversation.clientId }}</span>
             <span class="conversation-copy">
               <strong>{{ clientName(conversation) }}</strong>
-              <span>{{ conversation.lastMessagePreview || t.gettext('No messages yet.') }}</span>
+              <span>{{
+                conversation.lastMessagePreview || t.gettext('No messages yet.')
+              }}</span>
             </span>
             <span class="conversation-meta">
-              <time>{{ conversation.updatedAt | date:'HH:mm' }}</time>
+              <time>{{ conversation.updatedAt | date: 'HH:mm' }}</time>
               @if (conversation.unread) {
                 <span class="unread-badge">{{ t.gettext('Unread') }}</span>
               }
@@ -70,7 +79,9 @@
         <div class="messages">
           @if (loading()) {
             <div class="loading-state">
-              <mat-progress-spinner diameter="32" mode="indeterminate"></mat-progress-spinner>
+              <mat-progress-spinner
+                diameter="32"
+                mode="indeterminate"></mat-progress-spinner>
             </div>
           }
           @for (message of messages(); track message.id) {
@@ -78,15 +89,26 @@
               class="message-row"
               [class.outgoing]="message.senderType === 'administrator'">
               <div class="message-author">
-                <button type="button" class="identity-link" (click)="openUserProfile(message)">
-                  {{ message.senderName || (message.senderType === 'administrator' ? t.gettext('Agency team') : t.gettext('Client')) }}
+                <button
+                  type="button"
+                  class="identity-link"
+                  (click)="openUserProfile(message)">
+                  {{
+                    message.senderName ||
+                      (message.senderType === 'administrator'
+                        ? t.gettext('Agency team')
+                        : t.gettext('Client'))
+                  }}
                 </button>
-                <time>{{ message.createdAt | date:'HH:mm' }}</time>
+                <time>{{ message.createdAt | date: 'HH:mm' }}</time>
               </div>
               @if (message.content) {
                 <div class="message-bubble">{{ message.content }}</div>
               }
-              @for (attachment of message.attachments || []; track attachment.id) {
+              @for (
+                attachment of message.attachments || [];
+                track attachment.id
+              ) {
                 <button
                   type="button"
                   class="attachment-link"
@@ -111,24 +133,46 @@
           @for (attachment of pendingAttachments(); track attachment.key) {
             <div class="pending-attachment">
               <mat-icon>attach_file</mat-icon>
-              <span>{{ attachment.fileName || attachment.originalFileName || attachment.key }}</span>
-              <button mat-icon-button type="button" [matTooltip]="t.gettext('Remove attachment')" (click)="removePendingAttachment(attachment)">
+              <span>{{
+                attachment.fileName ||
+                  attachment.originalFileName ||
+                  attachment.key
+              }}</span>
+              <button
+                mat-icon-button
+                type="button"
+                [matTooltip]="t.gettext('Remove attachment')"
+                (click)="removePendingAttachment(attachment)">
                 <mat-icon>close</mat-icon>
               </button>
             </div>
           }
-          <textarea matInput [(ngModel)]="draft" rows="3" [placeholder]="t.gettext('Write a message...')"></textarea>
+          <textarea
+            matInput
+            [(ngModel)]="draft"
+            rows="3"
+            [placeholder]="t.gettext('Write a message...')"></textarea>
           <div class="composer-actions">
-            <label mat-icon-button [matTooltip]="t.gettext('Attach files')" [attr.aria-label]="t.gettext('Attach files')">
+            <label
+              mat-icon-button
+              [matTooltip]="t.gettext('Attach files')"
+              [attr.aria-label]="t.gettext('Attach files')">
               <mat-icon>attach_file</mat-icon>
-              <input type="file" multiple (change)="selectAttachments($event)" />
+              <input
+                type="file"
+                multiple
+                (change)="selectAttachments($event)" />
             </label>
             <button
               mat-flat-button
-              [disabled]="sending() || (!draft.trim() && !pendingAttachments().length)"
+              [disabled]="
+                sending() || (!draft.trim() && !pendingAttachments().length)
+              "
               (click)="send()">
               <mat-icon>send</mat-icon>
-              {{ sending() ? t.gettext('Sending...') : t.gettext('Send message') }}
+              {{
+                sending() ? t.gettext('Sending...') : t.gettext('Send message')
+              }}
             </button>
           </div>
         </div>

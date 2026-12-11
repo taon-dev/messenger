@@ -39,6 +39,7 @@ interface MessageAttachmentQuery {
   allowedMethods: [
     'uploadFormDataToServer',
     'download',
+    'getPrivateUrl',
     'delete',
     'exists',
     'listAttachments',
@@ -96,8 +97,16 @@ export class TaonDirectMessageAttachmentController extends TaonBaseStorageContro
 
   protected async beforeEachRequest({
     req,
+    res,
+    methodConfig,
     t,
   }: Models.TaonCtrlBeforeEachRequestParams<TaonDirectMessageAttachmentController>): Promise<void> {
+    // `download` is authorized by a short-lived signed storage token
+    // (created only for users authorized for the conversation), so it can
+    // be loaded by <img>/<video> tags without session headers.
+    if (methodConfig.methodName === 'download') return;
+    await this.session.throwIfNotAuthenticated({ req, res });
+
     const conversationId = Number(req.query?.conversationId);
     if (conversationId > 0)
       await this.authorizedConversation(conversationId, req, t);
@@ -170,15 +179,22 @@ export class TaonDirectMessageAttachmentController extends TaonBaseStorageContro
       );
     }
     return Promise.all(
-      objects.map(async object => ({
-        ...object,
-        downloadUrl: this.buildStorageDownloadUrl({
-          req,
+      objects.map(async object => {
+        const token = await this.createStorageDownloadToken({
           key: object.key,
-          private: true,
-          download: true,
-        }),
-      })),
+          expiresAt: Date.now() + 5 * 60 * 1000,
+        });
+        return {
+          ...object,
+          downloadUrl: this.buildStorageDownloadUrl({
+            req,
+            key: object.key,
+            private: true,
+            token,
+            download: true,
+          }),
+        };
+      }),
     );
   }
 
@@ -256,7 +272,12 @@ export class TaonDirectMessageAttachmentController extends TaonBaseStorageContro
     url.searchParams.set('key', options.key);
     if (options.download) url.searchParams.set('download', 'true');
     if (options.token) url.searchParams.set('token', options.token);
-    return `${this.ctx.frontendHostUri.origin}${url.pathname}${url.search}`;
+    const isLocalhost =
+      this.ctx.frontendHostUri.origin.includes('://localhost:');
+    return (
+      `${isLocalhost ? this.ctx.uri.origin : this.ctx.frontendHostUri.origin}` +
+      `${url.pathname}${url.search}`
+    );
   }
 
   async createStorageDownloadToken(options: {
@@ -275,5 +296,25 @@ export class TaonDirectMessageAttachmentController extends TaonBaseStorageContro
       this.sessionProvider.cookies.ACCESS_TOKEN_SECRET,
       { expiresIn: expiresInSeconds },
     );
+  }
+
+  protected async verifyStorageDownloadToken(options: {
+    key: string;
+    token: string;
+  }): Promise<boolean> {
+    try {
+      const payload = await UtilsJwt.verify(
+        options.token,
+        this.sessionProvider.cookies.ACCESS_TOKEN_SECRET,
+      );
+      return (
+        payload.storageController === ClassHelpers.getName(this) &&
+        payload.key === options.key &&
+        typeof payload.expiresAt === 'number' &&
+        payload.expiresAt > Date.now()
+      );
+    } catch {
+      return false;
+    }
   }
 }

@@ -4,39 +4,39 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-user-profile.component.ts:43
+#: src/lib/taon-user-profile.component.ts:60
 msgid "Unknown"
-msgstr ""
+msgstr "Unknown"
 
-#: src/lib/taon-user-profile.component.ts:50
+#: src/lib/taon-user-profile.component.ts:73
 msgid "[[ label ]] copied"
-msgstr ""
+msgstr "[[ label ]] copied"
 
-#: src/lib/taon-user-profile.component.ts:50
-#: src/lib/taon-user-profile.component.ts:62
+#: src/lib/taon-user-profile.component.ts:74
+#: src/lib/taon-user-profile.component.ts:92
 msgid "Close"
-msgstr ""
+msgstr "Close"
 
-#: src/lib/taon-user-profile.component.ts:55
+#: src/lib/taon-user-profile.component.ts:81
 msgid "Username"
-msgstr ""
+msgstr "Username"
 
-#: src/lib/taon-user-profile.component.ts:56
+#: src/lib/taon-user-profile.component.ts:82
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
-#: src/lib/taon-user-profile.component.ts:57
+#: src/lib/taon-user-profile.component.ts:83
 msgid "Email"
-msgstr ""
+msgstr "Email"
 
-#: src/lib/taon-user-profile.component.ts:58
+#: src/lib/taon-user-profile.component.ts:84
 msgid "Telephone"
-msgstr ""
+msgstr "Telephone"
 
-#: src/lib/taon-user-profile.component.ts:59
+#: src/lib/taon-user-profile.component.ts:85
 msgid "Role"
-msgstr ""
+msgstr "Role"
 
-#: src/lib/taon-user-profile.component.ts:62
+#: src/lib/taon-user-profile.component.ts:91
 msgid "Profile data copied"
-msgstr ""
+msgstr "Profile data copied"

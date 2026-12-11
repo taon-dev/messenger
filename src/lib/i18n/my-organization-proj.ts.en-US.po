@@ -6,4 +6,4 @@ msgstr ""
 
 #: src/lib/my-organization-proj.ts:9
 msgid "My Translated Company Name!"
-msgstr ""
+msgstr "My Translated Company Name!"

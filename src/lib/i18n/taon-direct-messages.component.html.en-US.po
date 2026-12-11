@@ -6,56 +6,63 @@ msgstr ""
 
 #: src/lib/taon-direct-messages.component.html:8
 msgid "Conversation with our team"
-msgstr ""
+msgstr "Conversation with our team"
 
-#: src/lib/taon-direct-messages.component.html:10
+#: src/lib/taon-direct-messages.component.html:13
 msgid "Mark conversation as unread"
-msgstr ""
+msgstr "Mark conversation as unread"
 
-#: src/lib/taon-direct-messages.component.html:22
+#: src/lib/taon-direct-messages.component.html:33
+#: src/lib/taon-direct-messages.component.html:36
 msgid "Taon Team"
-msgstr ""
+msgstr "Taon Team"
 
-#: src/lib/taon-direct-messages.component.html:22
+#: src/lib/taon-direct-messages.component.html:33
+#: src/lib/taon-direct-messages.component.html:37
 msgid "You"
-msgstr ""
+msgstr "You"
 
-#: src/lib/taon-direct-messages.component.html:24
+#: src/lib/taon-direct-messages.component.html:40
+#: src/lib/taon-direct-messages.component.html:43
 msgid "Administrator"
-msgstr ""
+msgstr "Administrator"
 
-#: src/lib/taon-direct-messages.component.html:24
+#: src/lib/taon-direct-messages.component.html:40
+#: src/lib/taon-direct-messages.component.html:44
 msgid "Client"
-msgstr ""
+msgstr "Client"
 
-#: src/lib/taon-direct-messages.component.html:38
+#: src/lib/taon-direct-messages.component.html:59
+#: src/lib/taon-direct-messages.component.html:63
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
-#: src/lib/taon-direct-messages.component.html:38
+#: src/lib/taon-direct-messages.component.html:59
+#: src/lib/taon-direct-messages.component.html:64
 msgid "Attachment"
-msgstr ""
+msgstr "Attachment"
 
-#: src/lib/taon-direct-messages.component.html:48
+#: src/lib/taon-direct-messages.component.html:75
 msgid "Start a conversation with the agency."
-msgstr ""
+msgstr "Start a conversation with the agency."
 
-#: src/lib/taon-direct-messages.component.html:58
+#: src/lib/taon-direct-messages.component.html:90
 msgid "Remove attachment"
-msgstr ""
+msgstr "Remove attachment"
 
-#: src/lib/taon-direct-messages.component.html:67
+#: src/lib/taon-direct-messages.component.html:100
 msgid "Write your message..."
-msgstr ""
+msgstr "Write your message..."
 
-#: src/lib/taon-direct-messages.component.html:70
+#: src/lib/taon-direct-messages.component.html:105
+#: src/lib/taon-direct-messages.component.html:106
 msgid "Attach files"
-msgstr ""
+msgstr "Attach files"
 
-#: src/lib/taon-direct-messages.component.html:78
+#: src/lib/taon-direct-messages.component.html:119
 msgid "Sending..."
-msgstr ""
+msgstr "Sending..."
 
-#: src/lib/taon-direct-messages.component.html:78
+#: src/lib/taon-direct-messages.component.html:119
 msgid "Send"
-msgstr ""
+msgstr "Send"

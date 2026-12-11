@@ -4,14 +4,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-messenger-backoffice.component.ts:157
+#: src/lib/taon-messenger-backoffice.component.ts:164
 msgid "Client [[ clientId ]]"
-msgstr ""
+msgstr "Client [[ clientId ]]"
 
-#: src/lib/taon-messenger-backoffice.component.ts:192
-msgid "Unable to load user profile."
-msgstr ""
+#: src/lib/taon-messenger-backoffice.component.ts:186
+msgid "Unable to open attachment."
+msgstr "Unable to open attachment."
 
-#: src/lib/taon-messenger-backoffice.component.ts:193
+#: src/lib/taon-messenger-backoffice.component.ts:187
+#: src/lib/taon-messenger-backoffice.component.ts:211
 msgid "Close"
-msgstr ""
+msgstr "Close"
+
+#: src/lib/taon-messenger-backoffice.component.ts:210
+msgid "Unable to load user profile."
+msgstr "Unable to load user profile."

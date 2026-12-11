@@ -6,20 +6,20 @@ msgstr ""
 
 #: src/app.vscode.ts:10
 msgid "Messenger CLI essentials"
-msgstr ""
+msgstr "Messenger CLI essentials"
 
 #: src/app.vscode.ts:15
 msgid "hello world Messenger"
-msgstr ""
+msgstr "hello world Messenger"
 
-#: src/app.vscode.ts:17
+#: src/app.vscode.ts:18
 msgid "Hello World! Messenger"
-msgstr ""
+msgstr "Hello World! Messenger"
 
-#: src/app.vscode.ts:21
+#: src/app.vscode.ts:23
 msgid "hey Messenger! show platform"
-msgstr ""
+msgstr "hey Messenger! show platform"
 
-#: src/app.vscode.ts:24
+#: src/app.vscode.ts:26
 msgid "Messenger platform is [[ platform ]]"
-msgstr ""
+msgstr "Messenger platform is [[ platform ]]"

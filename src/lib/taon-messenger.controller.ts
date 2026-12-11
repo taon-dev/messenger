@@ -100,7 +100,9 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
       if (current.isAdmin) {
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: t.gettext('Administrators must select a client conversation.'),
+          message: t.gettext(
+            'Administrators must select a client conversation.',
+          ),
         });
       }
       const conversationRepo = this.repository(TaonDirectConversationEntity);
@@ -132,7 +134,9 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
           message: t.gettext('Administrator access required.'),
         });
-      const conversations = await this.repository(TaonDirectConversationEntity).find({
+      const conversations = await this.repository(
+        TaonDirectConversationEntity,
+      ).find({
         order: { updatedAt: 'DESC' },
       });
       const result: any[] = [];
@@ -266,8 +270,7 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
           status: getStatusCode(HttpStatusEnum.NOT_FOUND),
           message: t.gettext('User not found.'),
         });
-      const mayViewPrivateDetails =
-        current.isAdmin && isClient || isSelf;
+      const mayViewPrivateDetails = (current.isAdmin && isClient) || isSelf;
       const identity = mayViewPrivateDetails
         ? await this.repository(TaonSessionUserIdentityEntity).findOne({
             where: { userId: targetId },

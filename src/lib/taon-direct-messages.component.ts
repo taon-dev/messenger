@@ -5,21 +5,21 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Translation } from '@taon-dev/i18n/src';
-import { Taon } from 'taon/src';
 import { catchError, exhaustMap, of, switchMap, timer } from 'rxjs';
+import { Taon } from 'taon/src';
 
+import { TaonAttachmentPreviewDialogComponent } from './taon-attachment-preview.component';
 import type { TaonDirectConversationEntity } from './taon-direct-conversation.entity';
 import type { TaonDirectMessageEntity } from './taon-direct-message.entity';
 import { TaonMessengerApiService } from './taon-messenger-api.service';
-import { TaonAttachmentPreviewDialogComponent } from './taon-attachment-preview.component';
 import { TaonUserProfileDialogComponent } from './taon-user-profile.component';
 //#endregion
 
@@ -45,7 +45,11 @@ import { TaonUserProfileDialogComponent } from './taon-user-profile.component';
   providers: [TaonMessengerApiService],
 })
 export class TaonDirectMessagesComponent implements OnInit {
-  private readonly translation = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
+  private readonly translation = Translation.for(
+    Taon.__FILE_RELATIVE_PATH,
+    Taon.LANG_IMPORT_MAP,
+  );
+
   readonly t = this.translation.for(this);
 
   private readonly api = inject(TaonMessengerApiService);
@@ -66,21 +70,29 @@ export class TaonDirectMessagesComponent implements OnInit {
 
   private readonly snackBar = inject(MatSnackBar);
 
-  openAttachment(attachment: any) {
-    this.dialog.open(TaonAttachmentPreviewDialogComponent, {
-      width: 'min(920px, 94vw)',
-      data: {
-        fileName: attachment.fileName,
-        mimeType: attachment.mimeType,
-        sizeBytes: attachment.sizeBytes,
-        downloadUrl:
-          '/TaonDirectMessageAttachmentController/download?key=' +
-          attachment.storageKey,
-        previewUrl:
-          '/TaonDirectMessageAttachmentController/download?key=' +
-          attachment.storageKey,
-      },
-    });
+  async openAttachment(attachment: any) {
+    try {
+      const url = await this.api.attachmentDownloadUrl(attachment.storageKey);
+      this.dialog.open(TaonAttachmentPreviewDialogComponent, {
+        width: 'min(920px, 94vw)',
+        data: {
+          fileName: attachment.fileName,
+          mimeType: attachment.mimeType,
+          sizeBytes: attachment.sizeBytes,
+          downloadUrl: url,
+          previewUrl: url,
+        },
+      });
+    } catch (error) {
+      console.error(error);
+      this.snackBar.open(
+        this.t.gettext('Unable to open attachment.'),
+        this.t.gettext('Close'),
+        {
+          duration: 3000,
+        },
+      );
+    }
   }
 
   async openUserProfile(message: any) {
@@ -100,7 +112,7 @@ export class TaonDirectMessagesComponent implements OnInit {
         this.t.gettext('Unable to load user profile.'),
         this.t.gettext('Close'),
         {
-        duration: 3000,
+          duration: 3000,
         },
       );
     }

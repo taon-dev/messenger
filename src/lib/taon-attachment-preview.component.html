@@ -3,10 +3,14 @@
   <div class="attachment-meta">
     <span>{{ data.mimeType || data.fileType || t.gettext('Attachment') }}</span>
     @if (data.sizeBytes) {
-      <span>{{ (data.sizeBytes / 1048576) | number:'1.1-1' }} MB</span>
+      <span>{{ data.sizeBytes / 1048576 | number: '1.1-1' }} MB</span>
     }
     @if (data.authorName) {
-      <span>{{ t.gettext('Uploaded by [[ authorName ]]', { authorName: data.authorName }) }}</span>
+      <span>{{
+        t.gettext('Uploaded by [[ authorName ]]', {
+          authorName: data.authorName,
+        })
+      }}</span>
     }
   </div>
 
@@ -14,23 +18,34 @@
     @if (loading()) {
       <mat-spinner diameter="36"></mat-spinner>
     } @else if (error()) {
-      <div class="unsupported" role="alert">
+      <div
+        class="unsupported"
+        role="alert">
         <mat-icon>error_outline</mat-icon>
         <span>{{ error() }}</span>
       </div>
     } @else {
       @switch (previewKind) {
         @case ('image') {
-          <img [src]="data.previewUrl || data.downloadUrl" [style.width.%]="zoom" alt="" />
+          <img
+            [src]="data.previewUrl || data.downloadUrl"
+            [style.width.%]="zoom"
+            alt="" />
         }
         @case ('video') {
-          <video [src]="data.previewUrl || data.downloadUrl" controls></video>
+          <video
+            [src]="data.previewUrl || data.downloadUrl"
+            controls></video>
         }
         @case ('audio') {
-          <audio [src]="data.previewUrl || data.downloadUrl" controls></audio>
+          <audio
+            [src]="data.previewUrl || data.downloadUrl"
+            controls></audio>
         }
         @case ('pdf') {
-          <embed [src]="previewResourceUrl" type="application/pdf" />
+          <embed
+            [src]="previewResourceUrl"
+            type="application/pdf" />
         }
         @case ('text') {
           <pre>{{ textContent() }}</pre>
@@ -38,7 +53,9 @@
         @default {
           <div class="unsupported">
             <mat-icon>archive</mat-icon>
-            <span>{{ t.gettext('Preview is not available for this file type.') }}</span>
+            <span>{{
+              t.gettext('Preview is not available for this file type.')
+            }}</span>
           </div>
         }
       }
@@ -47,15 +64,35 @@
 
   @if (previewKind === 'image') {
     <div class="zoom-controls">
-      <button mat-icon-button type="button" [matTooltip]="t.gettext('Zoom out')" (click)="zoomOut()"><mat-icon>remove</mat-icon></button>
+      <button
+        mat-icon-button
+        type="button"
+        [matTooltip]="t.gettext('Zoom out')"
+        (click)="zoomOut()">
+        <mat-icon>remove</mat-icon>
+      </button>
       <span>{{ zoom }}%</span>
-      <button mat-icon-button type="button" [matTooltip]="t.gettext('Zoom in')" (click)="zoomIn()"><mat-icon>add</mat-icon></button>
+      <button
+        mat-icon-button
+        type="button"
+        [matTooltip]="t.gettext('Zoom in')"
+        (click)="zoomIn()">
+        <mat-icon>add</mat-icon>
+      </button>
     </div>
   }
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-stroked-button type="button" (click)="close()">{{ t.gettext('Close') }}</button>
-  <a mat-flat-button [href]="data.downloadUrl" download>
+  <button
+    mat-stroked-button
+    type="button"
+    (click)="close()">
+    {{ t.gettext('Close') }}
+  </button>
+  <a
+    mat-flat-button
+    [href]="data.downloadUrl"
+    download>
     <mat-icon>download</mat-icon>
     {{ t.gettext('Download file') }}
   </a>

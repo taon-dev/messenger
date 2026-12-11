@@ -4,33 +4,37 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-messenger-api.service.ts:34
-#: src/lib/taon-messenger-api.service.ts:77
+#: src/lib/taon-messenger-api.service.ts:38
+#: src/lib/taon-messenger-api.service.ts:82
 msgid "Unable to open conversation."
 msgstr "Nie można otworzyć rozmowy."
 
-#: src/lib/taon-messenger-api.service.ts:41
-#: src/lib/taon-messenger-api.service.ts:84
+#: src/lib/taon-messenger-api.service.ts:45
+#: src/lib/taon-messenger-api.service.ts:92
 msgid "Unable to load conversations."
 msgstr "Nie można wczytać rozmów."
 
-#: src/lib/taon-messenger-api.service.ts:52
-#: src/lib/taon-messenger-api.service.ts:95
+#: src/lib/taon-messenger-api.service.ts:56
+#: src/lib/taon-messenger-api.service.ts:105
 msgid "Unable to load messages."
 msgstr "Nie można wczytać wiadomości."
 
-#: src/lib/taon-messenger-api.service.ts:110
+#: src/lib/taon-messenger-api.service.ts:122
 msgid "Unable to send message."
 msgstr "Nie można wysłać wiadomości."
 
-#: src/lib/taon-messenger-api.service.ts:125
+#: src/lib/taon-messenger-api.service.ts:140
 msgid "Unable to upload attachments."
 msgstr "Nie można przesłać załączników."
 
-#: src/lib/taon-messenger-api.service.ts:149
+#: src/lib/taon-messenger-api.service.ts:160
+msgid "Unable to open attachment."
+msgstr "Nie można otworzyć załącznika."
+
+#: src/lib/taon-messenger-api.service.ts:176
 msgid "Unable to load unread message count."
 msgstr "Nie można wczytać liczby nieprzeczytanych wiadomości."
 
-#: src/lib/taon-messenger-api.service.ts:161
+#: src/lib/taon-messenger-api.service.ts:189
 msgid "Unable to load user profile."
 msgstr "Nie można wczytać profilu użytkownika."

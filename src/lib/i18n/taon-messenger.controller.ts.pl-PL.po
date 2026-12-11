@@ -8,35 +8,35 @@ msgstr ""
 msgid "Administrators must select a client conversation."
 msgstr "Administratorzy muszą wybrać rozmowę z klientem."
 
-#: src/lib/taon-messenger.controller.ts:133
+#: src/lib/taon-messenger.controller.ts:135
 msgid "Administrator access required."
 msgstr "Wymagany jest dostęp administratora."
 
-#: src/lib/taon-messenger.controller.ts:258
+#: src/lib/taon-messenger.controller.ts:262
 msgid "User profile access denied."
 msgstr "Brak dostępu do profilu użytkownika."
 
-#: src/lib/taon-messenger.controller.ts:267
+#: src/lib/taon-messenger.controller.ts:271
 msgid "User not found."
 msgstr "Nie znaleziono użytkownika."
 
-#: src/lib/taon-messenger.controller.ts:302
-#: src/lib/taon-messenger.controller.ts:530
+#: src/lib/taon-messenger.controller.ts:305
+#: src/lib/taon-messenger.controller.ts:533
 msgid "Conversation is required."
-msgstr "Wymagane jest wskazanie rozmowy."
+msgstr "Rozmowa jest wymagana."
 
-#: src/lib/taon-messenger.controller.ts:331
+#: src/lib/taon-messenger.controller.ts:334
 msgid "Message text or attachment is required."
 msgstr "Wymagana jest treść wiadomości lub załącznik."
 
-#: src/lib/taon-messenger.controller.ts:365
+#: src/lib/taon-messenger.controller.ts:368
 msgid "Attachment ownership denied."
-msgstr "Brak uprawnień do załącznika."
+msgstr "Nie masz uprawnień do załącznika."
 
-#: src/lib/taon-messenger.controller.ts:540
+#: src/lib/taon-messenger.controller.ts:543
 msgid "Conversation not found."
 msgstr "Nie znaleziono rozmowy."
 
-#: src/lib/taon-messenger.controller.ts:545
+#: src/lib/taon-messenger.controller.ts:548
 msgid "Conversation access denied."
 msgstr "Brak dostępu do rozmowy."

@@ -6,28 +6,30 @@ msgstr ""
 
 #: src/lib/taon-attachment-preview.component.html:4
 msgid "Attachment"
-msgstr ""
+msgstr "Attachment"
 
 #: src/lib/taon-attachment-preview.component.html:9
+#: src/lib/taon-attachment-preview.component.html:10
 msgid "Uploaded by [[ authorName ]]"
-msgstr ""
+msgstr "Uploaded by [[ authorName ]]"
 
-#: src/lib/taon-attachment-preview.component.html:41
-msgid "Preview is not available for this file type."
-msgstr ""
-
-#: src/lib/taon-attachment-preview.component.html:50
-msgid "Zoom out"
-msgstr ""
-
-#: src/lib/taon-attachment-preview.component.html:52
-msgid "Zoom in"
-msgstr ""
-
+#: src/lib/taon-attachment-preview.component.html:56
 #: src/lib/taon-attachment-preview.component.html:57
-msgid "Close"
-msgstr ""
+msgid "Preview is not available for this file type."
+msgstr "Preview is not available for this file type."
 
-#: src/lib/taon-attachment-preview.component.html:60
+#: src/lib/taon-attachment-preview.component.html:70
+msgid "Zoom out"
+msgstr "Zoom out"
+
+#: src/lib/taon-attachment-preview.component.html:78
+msgid "Zoom in"
+msgstr "Zoom in"
+
+#: src/lib/taon-attachment-preview.component.html:90
+msgid "Close"
+msgstr "Close"
+
+#: src/lib/taon-attachment-preview.component.html:97
 msgid "Download file"
-msgstr ""
+msgstr "Download file"

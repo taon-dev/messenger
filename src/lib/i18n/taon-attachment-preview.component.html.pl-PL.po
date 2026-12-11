@@ -9,25 +9,27 @@ msgid "Attachment"
 msgstr "Załącznik"
 
 #: src/lib/taon-attachment-preview.component.html:9
+#: src/lib/taon-attachment-preview.component.html:10
 msgid "Uploaded by [[ authorName ]]"
 msgstr "Przesłane przez [[ authorName ]]"
 
-#: src/lib/taon-attachment-preview.component.html:41
+#: src/lib/taon-attachment-preview.component.html:56
+#: src/lib/taon-attachment-preview.component.html:57
 msgid "Preview is not available for this file type."
 msgstr "Podgląd tego typu pliku jest niedostępny."
 
-#: src/lib/taon-attachment-preview.component.html:50
+#: src/lib/taon-attachment-preview.component.html:70
 msgid "Zoom out"
 msgstr "Pomniejsz"
 
-#: src/lib/taon-attachment-preview.component.html:52
+#: src/lib/taon-attachment-preview.component.html:78
 msgid "Zoom in"
 msgstr "Powiększ"
 
-#: src/lib/taon-attachment-preview.component.html:57
+#: src/lib/taon-attachment-preview.component.html:90
 msgid "Close"
 msgstr "Zamknij"
 
-#: src/lib/taon-attachment-preview.component.html:60
+#: src/lib/taon-attachment-preview.component.html:97
 msgid "Download file"
 msgstr "Pobierz plik"

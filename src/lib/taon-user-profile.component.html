@@ -3,7 +3,9 @@
   <div class="profile-header">
     <span class="profile-avatar">{{ initials }}</span>
     <div>
-      <strong>{{ fullName || data.username || t.gettext('Unknown user') }}</strong>
+      <strong>{{
+        fullName || data.username || t.gettext('Unknown user')
+      }}</strong>
       @if (data.role) {
         <span>{{ data.role }}</span>
       }
@@ -12,26 +14,84 @@
 
   <div class="profile-fields">
     @if (data.username) {
-      <div class="profile-field"><span>{{ t.gettext('Username') }}</span><strong>{{ data.username }}</strong><button mat-icon-button type="button" [matTooltip]="t.gettext('Copy username')" (click)="copy(data.username!, 'Username')"><mat-icon>content_copy</mat-icon></button></div>
+      <div class="profile-field">
+        <span>{{ t.gettext('Username') }}</span
+        ><strong>{{ data.username }}</strong
+        ><button
+          mat-icon-button
+          type="button"
+          [matTooltip]="t.gettext('Copy username')"
+          (click)="copy(data.username!, 'Username')">
+          <mat-icon>content_copy</mat-icon>
+        </button>
+      </div>
     }
     @if (fullName) {
-      <div class="profile-field"><span>{{ t.gettext('Name') }}</span><strong>{{ fullName }}</strong><button mat-icon-button type="button" [matTooltip]="t.gettext('Copy name')" (click)="copy(fullName, 'Name')"><mat-icon>content_copy</mat-icon></button></div>
+      <div class="profile-field">
+        <span>{{ t.gettext('Name') }}</span
+        ><strong>{{ fullName }}</strong
+        ><button
+          mat-icon-button
+          type="button"
+          [matTooltip]="t.gettext('Copy name')"
+          (click)="copy(fullName, 'Name')">
+          <mat-icon>content_copy</mat-icon>
+        </button>
+      </div>
     }
     @if (data.email) {
-      <div class="profile-field"><span>{{ t.gettext('Email') }}</span><strong>{{ data.email }}</strong><button mat-icon-button type="button" [matTooltip]="t.gettext('Copy email')" (click)="copy(data.email!, 'Email')"><mat-icon>content_copy</mat-icon></button></div>
+      <div class="profile-field">
+        <span>{{ t.gettext('Email') }}</span
+        ><strong>{{ data.email }}</strong
+        ><button
+          mat-icon-button
+          type="button"
+          [matTooltip]="t.gettext('Copy email')"
+          (click)="copy(data.email!, 'Email')">
+          <mat-icon>content_copy</mat-icon>
+        </button>
+      </div>
     }
     @if (data.telephone) {
-      <div class="profile-field"><span>{{ t.gettext('Telephone') }}</span><strong>{{ data.telephone }}</strong><button mat-icon-button type="button" [matTooltip]="t.gettext('Copy telephone')" (click)="copy(data.telephone!, 'Telephone')"><mat-icon>content_copy</mat-icon></button></div>
+      <div class="profile-field">
+        <span>{{ t.gettext('Telephone') }}</span
+        ><strong>{{ data.telephone }}</strong
+        ><button
+          mat-icon-button
+          type="button"
+          [matTooltip]="t.gettext('Copy telephone')"
+          (click)="copy(data.telephone!, 'Telephone')">
+          <mat-icon>content_copy</mat-icon>
+        </button>
+      </div>
     }
   </div>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
   @if (data.email) {
-    <a mat-stroked-button [href]="'mailto:' + data.email"><mat-icon>email</mat-icon>{{ t.gettext('Email') }}</a>
+    <a
+      mat-stroked-button
+      [href]="'mailto:' + data.email"
+      ><mat-icon>email</mat-icon>{{ t.gettext('Email') }}</a
+    >
   }
   @if (data.telephone) {
-    <a mat-stroked-button [href]="'tel:' + data.telephone"><mat-icon>call</mat-icon>{{ t.gettext('Call') }}</a>
+    <a
+      mat-stroked-button
+      [href]="'tel:' + data.telephone"
+      ><mat-icon>call</mat-icon>{{ t.gettext('Call') }}</a
+    >
   }
-  <button mat-stroked-button type="button" (click)="copyAll()"><mat-icon>content_copy</mat-icon>{{ t.gettext('Copy all') }}</button>
-  <button mat-flat-button type="button" (click)="close()">{{ t.gettext('Close') }}</button>
+  <button
+    mat-stroked-button
+    type="button"
+    (click)="copyAll()">
+    <mat-icon>content_copy</mat-icon>{{ t.gettext('Copy all') }}
+  </button>
+  <button
+    mat-flat-button
+    type="button"
+    (click)="close()">
+    {{ t.gettext('Close') }}
+  </button>
 </mat-dialog-actions>

@@ -7,22 +7,43 @@
       <strong>Taon Interactive Agency</strong>
       <span>{{ t.gettext('Conversation with our team') }}</span>
     </div>
-    <button mat-icon-button type="button" [matTooltip]="t.gettext('Mark conversation as unread')" (click)="markUnread()">
+    <button
+      mat-icon-button
+      type="button"
+      [matTooltip]="t.gettext('Mark conversation as unread')"
+      (click)="markUnread()">
       <mat-icon>mark_email_unread</mat-icon>
     </button>
   </header>
 
   <div class="messages">
     @for (message of messages(); track message.id) {
-      <div class="message-row" [class.outgoing]="message.senderType === 'client'">
-        <span class="author-avatar">{{ message.senderType === 'administrator' ? 'TA' : 'YO' }}</span>
+      <div
+        class="message-row"
+        [class.outgoing]="message.senderType === 'client'">
+        <span class="author-avatar">{{
+          message.senderType === 'administrator' ? 'TA' : 'YO'
+        }}</span>
         <div class="message-copy">
           <div class="message-meta">
-            <button type="button" class="identity-link" (click)="openUserProfile(message)">
-              {{ message.senderName || (message.senderType === 'administrator' ? t.gettext('Taon Team') : t.gettext('You')) }}
+            <button
+              type="button"
+              class="identity-link"
+              (click)="openUserProfile(message)">
+              {{
+                message.senderName ||
+                  (message.senderType === 'administrator'
+                    ? t.gettext('Taon Team')
+                    : t.gettext('You'))
+              }}
             </button>
-            <span>{{ message.senderRole || (message.senderType === 'administrator' ? t.gettext('Administrator') : t.gettext('Client')) }}</span>
-            <time>{{ message.createdAt | date:'HH:mm' }}</time>
+            <span>{{
+              message.senderRole ||
+                (message.senderType === 'administrator'
+                  ? t.gettext('Administrator')
+                  : t.gettext('Client'))
+            }}</span>
+            <time>{{ message.createdAt | date: 'HH:mm' }}</time>
           </div>
           @if (message.content) {
             <div class="message-bubble">{{ message.content }}</div>
@@ -35,7 +56,13 @@
               <mat-icon>insert_drive_file</mat-icon>
               <span>
                 <strong>{{ attachment.fileName }}</strong>
-                <small>{{ attachment.sizeBytes ? (attachment.sizeBytes / 1048576 | number:'1.1-1') + ' ' + t.gettext('MB') : t.gettext('Attachment') }}</small>
+                <small>{{
+                  attachment.sizeBytes
+                    ? (attachment.sizeBytes / 1048576 | number: '1.1-1') +
+                      ' ' +
+                      t.gettext('MB')
+                    : t.gettext('Attachment')
+                }}</small>
               </span>
               <mat-icon>open_in_new</mat-icon>
             </button>
@@ -54,8 +81,14 @@
     @for (attachment of pendingAttachments(); track attachment.key) {
       <div class="pending-attachment">
         <mat-icon>attach_file</mat-icon>
-        <span>{{ attachment.fileName || attachment.originalFileName || attachment.key }}</span>
-        <button mat-icon-button type="button" [matTooltip]="t.gettext('Remove attachment')" (click)="removePendingAttachment(attachment)">
+        <span>{{
+          attachment.fileName || attachment.originalFileName || attachment.key
+        }}</span>
+        <button
+          mat-icon-button
+          type="button"
+          [matTooltip]="t.gettext('Remove attachment')"
+          (click)="removePendingAttachment(attachment)">
           <mat-icon>close</mat-icon>
         </button>
       </div>
@@ -67,13 +100,21 @@
       [placeholder]="t.gettext('Write your message...')"
       (keydown.enter)="onEnter($event)"></textarea>
     <div class="composer-actions">
-      <label mat-icon-button [matTooltip]="t.gettext('Attach files')" [attr.aria-label]="t.gettext('Attach files')">
+      <label
+        mat-icon-button
+        [matTooltip]="t.gettext('Attach files')"
+        [attr.aria-label]="t.gettext('Attach files')">
         <mat-icon>attach_file</mat-icon>
-        <input type="file" multiple (change)="selectAttachments($event)" />
+        <input
+          type="file"
+          multiple
+          (change)="selectAttachments($event)" />
       </label>
       <button
         mat-flat-button
-        [disabled]="sending() || (!draft.trim() && !pendingAttachments().length)"
+        [disabled]="
+          sending() || (!draft.trim() && !pendingAttachments().length)
+        "
         (click)="send()">
         {{ sending() ? t.gettext('Sending...') : t.gettext('Send') }}
         <mat-icon>send</mat-icon>

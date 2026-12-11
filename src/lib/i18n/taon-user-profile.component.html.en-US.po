@@ -6,53 +6,54 @@ msgstr ""
 
 #: src/lib/taon-user-profile.component.html:1
 msgid "User profile"
-msgstr ""
+msgstr "User profile"
 
 #: src/lib/taon-user-profile.component.html:6
+#: src/lib/taon-user-profile.component.html:7
 msgid "Unknown user"
-msgstr ""
+msgstr "Unknown user"
 
-#: src/lib/taon-user-profile.component.html:15
+#: src/lib/taon-user-profile.component.html:18
 msgid "Username"
-msgstr ""
+msgstr "Username"
 
-#: src/lib/taon-user-profile.component.html:15
+#: src/lib/taon-user-profile.component.html:23
 msgid "Copy username"
-msgstr ""
+msgstr "Copy username"
 
-#: src/lib/taon-user-profile.component.html:18
+#: src/lib/taon-user-profile.component.html:31
 msgid "Name"
-msgstr ""
-
-#: src/lib/taon-user-profile.component.html:18
-msgid "Copy name"
-msgstr ""
-
-#: src/lib/taon-user-profile.component.html:21
-#: src/lib/taon-user-profile.component.html:30
-msgid "Email"
-msgstr ""
-
-#: src/lib/taon-user-profile.component.html:21
-msgid "Copy email"
-msgstr ""
-
-#: src/lib/taon-user-profile.component.html:24
-msgid "Telephone"
-msgstr ""
-
-#: src/lib/taon-user-profile.component.html:24
-msgid "Copy telephone"
-msgstr ""
-
-#: src/lib/taon-user-profile.component.html:33
-msgid "Call"
-msgstr ""
-
-#: src/lib/taon-user-profile.component.html:35
-msgid "Copy all"
-msgstr ""
+msgstr "Name"
 
 #: src/lib/taon-user-profile.component.html:36
+msgid "Copy name"
+msgstr "Copy name"
+
+#: src/lib/taon-user-profile.component.html:44
+#: src/lib/taon-user-profile.component.html:75
+msgid "Email"
+msgstr "Email"
+
+#: src/lib/taon-user-profile.component.html:49
+msgid "Copy email"
+msgstr "Copy email"
+
+#: src/lib/taon-user-profile.component.html:57
+msgid "Telephone"
+msgstr "Telephone"
+
+#: src/lib/taon-user-profile.component.html:62
+msgid "Copy telephone"
+msgstr "Copy telephone"
+
+#: src/lib/taon-user-profile.component.html:82
+msgid "Call"
+msgstr "Call"
+
+#: src/lib/taon-user-profile.component.html:89
+msgid "Copy all"
+msgstr "Copy all"
+
+#: src/lib/taon-user-profile.component.html:95
 msgid "Close"
-msgstr ""
+msgstr "Close"

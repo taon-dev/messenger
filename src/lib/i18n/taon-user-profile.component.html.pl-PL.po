@@ -9,50 +9,51 @@ msgid "User profile"
 msgstr "Profil użytkownika"
 
 #: src/lib/taon-user-profile.component.html:6
+#: src/lib/taon-user-profile.component.html:7
 msgid "Unknown user"
 msgstr "Nieznany użytkownik"
 
-#: src/lib/taon-user-profile.component.html:15
+#: src/lib/taon-user-profile.component.html:18
 msgid "Username"
 msgstr "Nazwa użytkownika"
 
-#: src/lib/taon-user-profile.component.html:15
+#: src/lib/taon-user-profile.component.html:23
 msgid "Copy username"
 msgstr "Kopiuj nazwę użytkownika"
 
-#: src/lib/taon-user-profile.component.html:18
+#: src/lib/taon-user-profile.component.html:31
 msgid "Name"
 msgstr "Imię i nazwisko"
 
-#: src/lib/taon-user-profile.component.html:18
+#: src/lib/taon-user-profile.component.html:36
 msgid "Copy name"
 msgstr "Kopiuj imię i nazwisko"
 
-#: src/lib/taon-user-profile.component.html:21
-#: src/lib/taon-user-profile.component.html:30
+#: src/lib/taon-user-profile.component.html:44
+#: src/lib/taon-user-profile.component.html:75
 msgid "Email"
 msgstr "Adres e-mail"
 
-#: src/lib/taon-user-profile.component.html:21
+#: src/lib/taon-user-profile.component.html:49
 msgid "Copy email"
 msgstr "Kopiuj adres e-mail"
 
-#: src/lib/taon-user-profile.component.html:24
+#: src/lib/taon-user-profile.component.html:57
 msgid "Telephone"
 msgstr "Telefon"
 
-#: src/lib/taon-user-profile.component.html:24
+#: src/lib/taon-user-profile.component.html:62
 msgid "Copy telephone"
 msgstr "Kopiuj numer telefonu"
 
-#: src/lib/taon-user-profile.component.html:33
+#: src/lib/taon-user-profile.component.html:82
 msgid "Call"
 msgstr "Zadzwoń"
 
-#: src/lib/taon-user-profile.component.html:35
+#: src/lib/taon-user-profile.component.html:89
 msgid "Copy all"
 msgstr "Kopiuj wszystkie dane"
 
-#: src/lib/taon-user-profile.component.html:36
+#: src/lib/taon-user-profile.component.html:95
 msgid "Close"
 msgstr "Zamknij"

@@ -4,18 +4,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-attachment-preview.component.ts:72
+#: src/lib/taon-attachment-preview.component.ts:100
 msgid "Attachment preview URL is not authorized."
 msgstr "Adres URL podglądu załącznika jest niedozwolony."
 
-#: src/lib/taon-attachment-preview.component.ts:86
+#: src/lib/taon-attachment-preview.component.ts:129
 msgid "Text preview must use the current origin."
-msgstr "Podgląd tekstu musi pochodzić z bieżącej domeny."
+msgstr "Podgląd tekstu musi korzystać z bieżącej domeny."
 
-#: src/lib/taon-attachment-preview.component.ts:89
+#: src/lib/taon-attachment-preview.component.ts:134
 msgid "Text preview failed with status [[ status ]]"
 msgstr "Podgląd tekstu nie powiódł się. Kod statusu: [[ status ]]"
 
-#: src/lib/taon-attachment-preview.component.ts:93
+#: src/lib/taon-attachment-preview.component.ts:143
 msgid "Unable to preview this file."
 msgstr "Nie można wyświetlić podglądu tego pliku."

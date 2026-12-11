@@ -12,63 +12,69 @@ msgstr "Wiadomości"
 msgid "Manage conversations with your clients"
 msgstr "Zarządzaj rozmowami z klientami"
 
-#: src/lib/taon-messenger-backoffice.component.html:11
+#: src/lib/taon-messenger-backoffice.component.html:13
 msgid "Conversations"
 msgstr "Rozmowy"
 
-#: src/lib/taon-messenger-backoffice.component.html:14
+#: src/lib/taon-messenger-backoffice.component.html:21
 msgid "Search clients..."
 msgstr "Szukaj klientów..."
 
-#: src/lib/taon-messenger-backoffice.component.html:30
-#: src/lib/taon-messenger-backoffice.component.html:104
+#: src/lib/taon-messenger-backoffice.component.html:37
+#: src/lib/taon-messenger-backoffice.component.html:126
+#: src/lib/taon-messenger-backoffice.component.html:38
 msgid "No messages yet."
 msgstr "Nie ma jeszcze wiadomości."
 
-#: src/lib/taon-messenger-backoffice.component.html:35
+#: src/lib/taon-messenger-backoffice.component.html:44
 msgid "Unread"
 msgstr "Nieprzeczytane"
 
-#: src/lib/taon-messenger-backoffice.component.html:42
+#: src/lib/taon-messenger-backoffice.component.html:51
 msgid "No conversations found."
 msgstr "Nie znaleziono rozmów."
 
-#: src/lib/taon-messenger-backoffice.component.html:55
+#: src/lib/taon-messenger-backoffice.component.html:64
 msgid "Back to conversations"
 msgstr "Wróć do rozmów"
 
-#: src/lib/taon-messenger-backoffice.component.html:65
+#: src/lib/taon-messenger-backoffice.component.html:74
 msgid "Client conversation"
 msgstr "Rozmowa z klientem"
 
-#: src/lib/taon-messenger-backoffice.component.html:82
+#: src/lib/taon-messenger-backoffice.component.html:96
+#: src/lib/taon-messenger-backoffice.component.html:99
 msgid "Agency team"
 msgstr "Zespół agencji"
 
-#: src/lib/taon-messenger-backoffice.component.html:82
+#: src/lib/taon-messenger-backoffice.component.html:96
+#: src/lib/taon-messenger-backoffice.component.html:100
 msgid "Client"
 msgstr "Klient"
 
-#: src/lib/taon-messenger-backoffice.component.html:115
+#: src/lib/taon-messenger-backoffice.component.html:144
 msgid "Remove attachment"
 msgstr "Usuń załącznik"
 
-#: src/lib/taon-messenger-backoffice.component.html:120
+#: src/lib/taon-messenger-backoffice.component.html:154
 msgid "Write a message..."
 msgstr "Napisz wiadomość..."
 
-#: src/lib/taon-messenger-backoffice.component.html:122
+#: src/lib/taon-messenger-backoffice.component.html:158
+#: src/lib/taon-messenger-backoffice.component.html:159
 msgid "Attach files"
 msgstr "Dołącz pliki"
 
-#: src/lib/taon-messenger-backoffice.component.html:131
+#: src/lib/taon-messenger-backoffice.component.html:173
+#: src/lib/taon-messenger-backoffice.component.html:174
 msgid "Sending..."
 msgstr "Wysyłanie..."
 
-#: src/lib/taon-messenger-backoffice.component.html:131
+#: src/lib/taon-messenger-backoffice.component.html:173
+#: src/lib/taon-messenger-backoffice.component.html:174
 msgid "Send message"
 msgstr "Wyślij wiadomość"
 
-#: src/lib/taon-messenger-backoffice.component.html:138
+#: src/lib/taon-messenger-backoffice.component.html:182
 msgid "Select a conversation."
 msgstr "Wybierz rozmowę."

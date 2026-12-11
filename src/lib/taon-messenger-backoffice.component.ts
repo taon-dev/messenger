@@ -167,21 +167,29 @@ export class TaonMessengerBackofficeComponent implements OnInit {
     );
   }
 
-  openAttachment(attachment: any) {
-    this.dialog.open(TaonAttachmentPreviewDialogComponent, {
-      width: 'min(920px, 94vw)',
-      data: {
-        fileName: attachment.fileName,
-        mimeType: attachment.mimeType,
-        sizeBytes: attachment.sizeBytes,
-        downloadUrl:
-          '/TaonDirectMessageAttachmentController/download?key=' +
-          attachment.storageKey,
-        previewUrl:
-          '/TaonDirectMessageAttachmentController/download?key=' +
-          attachment.storageKey,
-      },
-    });
+  async openAttachment(attachment: any) {
+    try {
+      const url = await this.api.attachmentDownloadUrl(attachment.storageKey);
+      this.dialog.open(TaonAttachmentPreviewDialogComponent, {
+        width: 'min(920px, 94vw)',
+        data: {
+          fileName: attachment.fileName,
+          mimeType: attachment.mimeType,
+          sizeBytes: attachment.sizeBytes,
+          downloadUrl: url,
+          previewUrl: url,
+        },
+      });
+    } catch (error) {
+      console.error(error);
+      this.snackBar.open(
+        this.t.gettext('Unable to open attachment.'),
+        this.t.gettext('Close'),
+        {
+          duration: 3000,
+        },
+      );
+    }
   }
 
   async openUserProfile(message: any) {

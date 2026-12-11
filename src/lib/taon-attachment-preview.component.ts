@@ -1,8 +1,12 @@
 //#region imports
 import { DecimalPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -24,17 +28,30 @@ export interface TaonAttachmentPreviewData {
 @Component({
   selector: 'taon-attachment-preview',
   standalone: true,
-  imports: [DecimalPipe, MatDialogModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, MatTooltipModule],
+  imports: [
+    DecimalPipe,
+    MatDialogModule,
+    MatButtonModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+    MatTooltipModule,
+  ],
   templateUrl: './taon-attachment-preview.component.html',
   styleUrl: './taon-attachment-preview.component.scss',
 })
 export class TaonAttachmentPreviewDialogComponent implements OnInit {
-  private readonly translation = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
+  private readonly translation = Translation.for(
+    Taon.__FILE_RELATIVE_PATH,
+    Taon.LANG_IMPORT_MAP,
+  );
+
   readonly t = this.translation.for(this);
 
   readonly data = inject<TaonAttachmentPreviewData>(MAT_DIALOG_DATA);
 
-  readonly dialogRef = inject(MatDialogRef<TaonAttachmentPreviewDialogComponent>);
+  readonly dialogRef = inject(
+    MatDialogRef<TaonAttachmentPreviewDialogComponent>,
+  );
 
   private readonly sanitizer = inject(DomSanitizer);
 
@@ -50,13 +67,23 @@ export class TaonAttachmentPreviewDialogComponent implements OnInit {
     if (this.previewKind === 'text') void this.loadText();
   }
 
-  get previewKind(): 'image' | 'video' | 'audio' | 'pdf' | 'text' | 'unsupported' {
+  get previewKind():
+    | 'image'
+    | 'video'
+    | 'audio'
+    | 'pdf'
+    | 'text'
+    | 'unsupported' {
     const mime = (this.data.mimeType || '').toLowerCase();
     if (mime.startsWith('image/') && !mime.includes('svg')) return 'image';
     if (mime.startsWith('video/')) return 'video';
     if (mime.startsWith('audio/')) return 'audio';
     if (mime === 'application/pdf') return 'pdf';
-    if (mime.startsWith('text/') || /\.(txt|csv|log|json)$/i.test(this.data.fileName)) return 'text';
+    if (
+      mime.startsWith('text/') ||
+      /\.(txt|csv|log|json)$/i.test(this.data.fileName)
+    )
+      return 'text';
     return 'unsupported';
   }
 
@@ -64,14 +91,29 @@ export class TaonAttachmentPreviewDialogComponent implements OnInit {
     const url = this.data.previewUrl || this.data.downloadUrl;
     const parsedUrl = new URL(url, window.location.origin);
     if (
-      parsedUrl.origin !== window.location.origin ||
-      !/^\/Taon(?:DirectMessage|ClientProject)AttachmentController\/download$/.test(
+      !this.isTrustedPreviewUrl(parsedUrl) ||
+      !/\/Taon(?:DirectMessage|ClientProject)AttachmentController\/download$/.test(
         parsedUrl.pathname,
       )
     ) {
-      throw new Error(this.t.gettext('Attachment preview URL is not authorized.'));
+      throw new Error(
+        this.t.gettext('Attachment preview URL is not authorized.'),
+      );
     }
     return this.sanitizer.bypassSecurityTrustResourceUrl(parsedUrl.toString());
+  }
+
+  /**
+   * Download URLs are built by the backend controller: in production they
+   * share the frontend origin, in dev the backend runs on another port
+   * of the same host.
+   */
+  private isTrustedPreviewUrl(url: URL): boolean {
+    return (
+      url.origin === window.location.origin ||
+      (url.protocol === window.location.protocol &&
+        url.hostname === window.location.hostname)
+    );
   }
 
   private async loadText() {
@@ -82,15 +124,23 @@ export class TaonAttachmentPreviewDialogComponent implements OnInit {
         this.data.previewUrl || this.data.downloadUrl,
         window.location.origin,
       );
-      if (url.origin !== window.location.origin)
-        throw new Error(this.t.gettext('Text preview must use the current origin.'));
+      if (!this.isTrustedPreviewUrl(url))
+        throw new Error(
+          this.t.gettext('Text preview must use the current origin.'),
+        );
       const response = await fetch(url, { credentials: 'same-origin' });
       if (!response.ok)
-        throw new Error(this.t.gettext('Text preview failed with status [[ status ]]', { status: response.status }));
+        throw new Error(
+          this.t.gettext('Text preview failed with status [[ status ]]', {
+            status: response.status,
+          }),
+        );
       this.textContent.set(await response.text());
     } catch (error) {
       this.error.set(
-        error instanceof Error ? error.message : this.t.gettext('Unable to preview this file.'),
+        error instanceof Error
+          ? error.message
+          : this.t.gettext('Unable to preview this file.'),
       );
     } finally {
       this.loading.set(false);

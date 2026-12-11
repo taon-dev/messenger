@@ -6,44 +6,44 @@ msgstr ""
 
 #: src/app.ts:221
 msgid "Example users from backend API:"
-msgstr ""
+msgstr "Example users from backend API:"
 
 #: src/app.ts:257
 msgid "Home"
-msgstr ""
+msgstr "Home"
 
 #: src/app.ts:452
 msgid "hello world"
-msgstr ""
+msgstr "hello world"
 
 #: src/app.ts:203
 msgid "Example hello world from backend API:"
-msgstr ""
+msgstr "Example hello world from backend API:"
 
 #: src/app.ts:169
 msgid "Basic app info"
-msgstr ""
+msgstr "Basic app info"
 
 #: src/app.ts:170
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 #: src/app.ts:171
 msgid "Angular version:"
-msgstr ""
+msgstr "Angular version:"
 
 #: src/app.ts:172
 msgid "Taon backend:"
-msgstr ""
+msgstr "Taon backend:"
 
 #: src/app.ts:196
 msgid "Add new example user with random name"
-msgstr ""
+msgstr "Add new example user with random name"
 
 #: src/app.ts:204
 msgid "hello world from backend:"
-msgstr ""
+msgstr "hello world from backend:"
 
 #: src/app.ts:212
 msgid "Copyright"
-msgstr ""
+msgstr "Copyright"

@@ -42,7 +42,7 @@ msgstr "Dodaj nowego przykładowego użytkownika z losowym imieniem"
 
 #: src/app.ts:204
 msgid "hello world from backend:"
-msgstr "Witaj, świecie z backendu:"
+msgstr "Wiadomość „Witaj, świecie” z backendu:"
 
 #: src/app.ts:212
 msgid "Copyright"

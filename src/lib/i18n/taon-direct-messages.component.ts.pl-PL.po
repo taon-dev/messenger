@@ -4,10 +4,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/lib/taon-direct-messages.component.ts:100
-msgid "Unable to load user profile."
-msgstr "Nie można wczytać profilu użytkownika."
+#: src/lib/taon-direct-messages.component.ts:89
+msgid "Unable to open attachment."
+msgstr "Nie można otworzyć załącznika."
 
-#: src/lib/taon-direct-messages.component.ts:101
+#: src/lib/taon-direct-messages.component.ts:90
+#: src/lib/taon-direct-messages.component.ts:113
 msgid "Close"
 msgstr "Zamknij"
+
+#: src/lib/taon-direct-messages.component.ts:112
+msgid "Unable to load user profile."
+msgstr "Nie można wczytać profilu użytkownika."

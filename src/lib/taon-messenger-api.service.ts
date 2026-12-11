@@ -19,7 +19,10 @@ import type { TaonUserProfileData } from './taon-user-profile.component';
 
 @Injectable()
 export class TaonMessengerApiService extends TaonBaseAngularService {
-  private readonly translation = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
+  private readonly translation = Translation.for(
+    Taon.__FILE_RELATIVE_PATH,
+    Taon.LANG_IMPORT_MAP,
+  );
 
   readonly t = this.translation.for(this);
 
@@ -75,14 +78,19 @@ export class TaonMessengerApiService extends TaonBaseAngularService {
   async conversation(): Promise<TaonDirectConversationEntity> {
     const response = await this.controller.conversation().request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || this.t.gettext('Unable to open conversation.'));
+      throw new Error(
+        response.responseText || this.t.gettext('Unable to open conversation.'),
+      );
     return response.body.json;
   }
 
   async conversations(): Promise<TaonDirectConversationEntity[]> {
     const response = await this.controller.conversations().request!();
     if (response.statusCode >= 400)
-      throw new Error(response.responseText || this.t.gettext('Unable to load conversations.'));
+      throw new Error(
+        response.responseText ||
+          this.t.gettext('Unable to load conversations.'),
+      );
     return response.body?.json || [];
   }
 
@@ -93,7 +101,9 @@ export class TaonMessengerApiService extends TaonBaseAngularService {
     const response = await this.controller.messages(conversationId, afterCursor)
       .request!();
     if (response.statusCode >= 400)
-      throw new Error(response.responseText || this.t.gettext('Unable to load messages.'));
+      throw new Error(
+        response.responseText || this.t.gettext('Unable to load messages.'),
+      );
     return response.body?.json || [];
   }
 
@@ -108,7 +118,9 @@ export class TaonMessengerApiService extends TaonBaseAngularService {
       attachmentKeys,
     }).request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || this.t.gettext('Unable to send message.'));
+      throw new Error(
+        response.responseText || this.t.gettext('Unable to send message.'),
+      );
     return response.body.json;
   }
 
@@ -123,7 +135,10 @@ export class TaonMessengerApiService extends TaonBaseAngularService {
       { conversationId },
     ).request!();
     if (response.statusCode >= 400)
-      throw new Error(response.responseText || this.t.gettext('Unable to upload attachments.'));
+      throw new Error(
+        response.responseText ||
+          this.t.gettext('Unable to upload attachments.'),
+      );
     return response.body?.json || [];
   }
 
@@ -134,6 +149,17 @@ export class TaonMessengerApiService extends TaonBaseAngularService {
 
   async removeAttachment(key: string): Promise<void> {
     await this.attachmentController.removeAttachment(key).request!();
+  }
+
+  async attachmentDownloadUrl(key: string): Promise<string> {
+    const response = await this.attachmentController.getPrivateUrl(key, {
+      expiresInSeconds: 5 * 60,
+    }).request!();
+    if (response.statusCode >= 400 || !response.body?.text)
+      throw new Error(
+        response.responseText || this.t.gettext('Unable to open attachment.'),
+      );
+    return response.body.text;
   }
 
   async markRead(conversationId: number, readCursor = 0): Promise<void> {
@@ -159,7 +185,9 @@ export class TaonMessengerApiService extends TaonBaseAngularService {
     const response = await this.controller.userProfile(userId, conversationId)
       .request!();
     if (response.statusCode >= 400 || !response.body?.json)
-      throw new Error(response.responseText || this.t.gettext('Unable to load user profile.'));
+      throw new Error(
+        response.responseText || this.t.gettext('Unable to load user profile.'),
+      );
     return response.body.json;
   }
 }

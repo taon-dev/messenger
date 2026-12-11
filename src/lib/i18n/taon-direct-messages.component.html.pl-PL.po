@@ -8,54 +8,61 @@ msgstr ""
 msgid "Conversation with our team"
 msgstr "Rozmowa z naszym zespołem"
 
-#: src/lib/taon-direct-messages.component.html:10
+#: src/lib/taon-direct-messages.component.html:13
 msgid "Mark conversation as unread"
 msgstr "Oznacz rozmowę jako nieprzeczytaną"
 
-#: src/lib/taon-direct-messages.component.html:22
+#: src/lib/taon-direct-messages.component.html:33
+#: src/lib/taon-direct-messages.component.html:36
 msgid "Taon Team"
 msgstr "Zespół Taon"
 
-#: src/lib/taon-direct-messages.component.html:22
+#: src/lib/taon-direct-messages.component.html:33
+#: src/lib/taon-direct-messages.component.html:37
 msgid "You"
 msgstr "Ty"
 
-#: src/lib/taon-direct-messages.component.html:24
+#: src/lib/taon-direct-messages.component.html:40
+#: src/lib/taon-direct-messages.component.html:43
 msgid "Administrator"
 msgstr "Administrator"
 
-#: src/lib/taon-direct-messages.component.html:24
+#: src/lib/taon-direct-messages.component.html:40
+#: src/lib/taon-direct-messages.component.html:44
 msgid "Client"
 msgstr "Klient"
 
-#: src/lib/taon-direct-messages.component.html:38
+#: src/lib/taon-direct-messages.component.html:59
+#: src/lib/taon-direct-messages.component.html:63
 msgid "MB"
 msgstr "MB"
 
-#: src/lib/taon-direct-messages.component.html:38
+#: src/lib/taon-direct-messages.component.html:59
+#: src/lib/taon-direct-messages.component.html:64
 msgid "Attachment"
 msgstr "Załącznik"
 
-#: src/lib/taon-direct-messages.component.html:48
+#: src/lib/taon-direct-messages.component.html:75
 msgid "Start a conversation with the agency."
 msgstr "Rozpocznij rozmowę z agencją."
 
-#: src/lib/taon-direct-messages.component.html:58
+#: src/lib/taon-direct-messages.component.html:90
 msgid "Remove attachment"
 msgstr "Usuń załącznik"
 
-#: src/lib/taon-direct-messages.component.html:67
+#: src/lib/taon-direct-messages.component.html:100
 msgid "Write your message..."
 msgstr "Napisz wiadomość..."
 
-#: src/lib/taon-direct-messages.component.html:70
+#: src/lib/taon-direct-messages.component.html:105
+#: src/lib/taon-direct-messages.component.html:106
 msgid "Attach files"
 msgstr "Dołącz pliki"
 
-#: src/lib/taon-direct-messages.component.html:78
+#: src/lib/taon-direct-messages.component.html:119
 msgid "Sending..."
 msgstr "Wysyłanie..."
 
-#: src/lib/taon-direct-messages.component.html:78
+#: src/lib/taon-direct-messages.component.html:119
 msgid "Send"
 msgstr "Wyślij"

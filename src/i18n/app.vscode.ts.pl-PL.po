@@ -12,14 +12,14 @@ msgstr "Niezbędne polecenia CLI Messengera"
 msgid "hello world Messenger"
 msgstr "Messenger: Witaj, świecie"
 
-#: src/app.vscode.ts:17
+#: src/app.vscode.ts:18
 msgid "Hello World! Messenger"
 msgstr "Witaj, świecie! Messenger"
 
-#: src/app.vscode.ts:21
+#: src/app.vscode.ts:23
 msgid "hey Messenger! show platform"
 msgstr "Messenger: pokaż platformę"
 
-#: src/app.vscode.ts:24
+#: src/app.vscode.ts:26
 msgid "Messenger platform is [[ platform ]]"
 msgstr "Platforma Messengera: [[ platform ]]"
