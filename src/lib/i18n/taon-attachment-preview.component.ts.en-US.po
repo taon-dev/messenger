@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-attachment-preview.component.ts:72
+msgid "Attachment preview URL is not authorized."
+msgstr ""
+
+#: src/lib/taon-attachment-preview.component.ts:86
+msgid "Text preview must use the current origin."
+msgstr ""
+
+#: src/lib/taon-attachment-preview.component.ts:89
+msgid "Text preview failed with status [[ status ]]"
+msgstr ""
+
+#: src/lib/taon-attachment-preview.component.ts:93
+msgid "Unable to preview this file."
+msgstr ""

@@ -1,12 +1,12 @@
 <h2 mat-dialog-title>{{ data.fileName }}</h2>
 <mat-dialog-content>
   <div class="attachment-meta">
-    <span>{{ data.mimeType || data.fileType || 'Attachment' }}</span>
+    <span>{{ data.mimeType || data.fileType || t.gettext('Attachment') }}</span>
     @if (data.sizeBytes) {
       <span>{{ (data.sizeBytes / 1048576) | number:'1.1-1' }} MB</span>
     }
     @if (data.authorName) {
-      <span>Uploaded by {{ data.authorName }}</span>
+      <span>{{ t.gettext('Uploaded by [[ authorName ]]', { authorName: data.authorName }) }}</span>
     }
   </div>
 
@@ -38,7 +38,7 @@
         @default {
           <div class="unsupported">
             <mat-icon>archive</mat-icon>
-            <span>Preview is not available for this file type.</span>
+            <span>{{ t.gettext('Preview is not available for this file type.') }}</span>
           </div>
         }
       }
@@ -47,16 +47,16 @@
 
   @if (previewKind === 'image') {
     <div class="zoom-controls">
-      <button mat-icon-button type="button" matTooltip="Zoom out" (click)="zoomOut()"><mat-icon>remove</mat-icon></button>
+      <button mat-icon-button type="button" [matTooltip]="t.gettext('Zoom out')" (click)="zoomOut()"><mat-icon>remove</mat-icon></button>
       <span>{{ zoom }}%</span>
-      <button mat-icon-button type="button" matTooltip="Zoom in" (click)="zoomIn()"><mat-icon>add</mat-icon></button>
+      <button mat-icon-button type="button" [matTooltip]="t.gettext('Zoom in')" (click)="zoomIn()"><mat-icon>add</mat-icon></button>
     </div>
   }
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-stroked-button type="button" (click)="close()">Close</button>
+  <button mat-stroked-button type="button" (click)="close()">{{ t.gettext('Close') }}</button>
   <a mat-flat-button [href]="data.downloadUrl" download>
     <mat-icon>download</mat-icon>
-    Download file
+    {{ t.gettext('Download file') }}
   </a>
 </mat-dialog-actions>

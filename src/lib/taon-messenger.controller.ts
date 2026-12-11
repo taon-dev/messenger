@@ -95,12 +95,12 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
   @GET()
   conversation(): Taon.Response<TaonDirectConversationEntity> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       if (current.isAdmin) {
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Administrators must select a client conversation.',
+          message: t.gettext('Administrators must select a client conversation.'),
         });
       }
       const conversationRepo = this.repository(TaonDirectConversationEntity);
@@ -125,12 +125,12 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
   @GET()
   conversations(): Taon.Response<TaonDirectConversationEntity[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       if (!current.isAdmin)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'Administrator access required.',
+          message: t.gettext('Administrator access required.'),
         });
       const conversations = await this.repository(TaonDirectConversationEntity).find({
         order: { updatedAt: 'DESC' },
@@ -180,12 +180,13 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
     @Query('afterCursor') afterCursor?: number,
   ): Taon.Response<TaonDirectMessageEntity[]> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const conversation = await this.authorizedConversation(
         Number(conversationId),
         current.id,
         current.isAdmin,
+        t,
       );
       const cursor = Number(afterCursor) || 0;
       const messages = await this.repository(TaonDirectMessageEntity)
@@ -232,12 +233,13 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
     role: 'client' | 'administrator';
   }> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const conversation = await this.authorizedConversation(
         Number(conversationId),
         current.id,
         current.isAdmin,
+        t,
       );
       const targetId = Number(userId);
       const isClient = targetId === conversation.clientId;
@@ -253,7 +255,7 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
         if (!message)
           Taon.error({
             status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-            message: 'User profile access denied.',
+            message: t.gettext('User profile access denied.'),
           });
       }
       const target = await this.repository(TaonSessionUserEntity).findOne({
@@ -262,7 +264,7 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
       if (!target)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-          message: 'User not found.',
+          message: t.gettext('User not found.'),
         });
       const mayViewPrivateDetails =
         current.isAdmin && isClient || isSelf;
@@ -290,19 +292,20 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
     @Body() input: SendMessageInput,
   ): Taon.Response<TaonDirectMessageEntity> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       let conversation: Partial<TaonDirectConversationEntity>;
       if (current.isAdmin) {
         if (!input.conversationId)
           Taon.error({
             status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-            message: 'Conversation is required.',
+            message: t.gettext('Conversation is required.'),
           });
         conversation = await this.authorizedConversation(
           Number(input.conversationId),
           current.id,
           true,
+          t,
         );
       } else {
         const conversationRepo = this.repository(TaonDirectConversationEntity);
@@ -325,7 +328,7 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
       if (!content && attachmentKeys.length === 0)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-          message: 'Message text or attachment is required.',
+          message: t.gettext('Message text or attachment is required.'),
         });
 
       const cursor = Number(conversation.lastMessageCursor || 0) + 1;
@@ -359,7 +362,7 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
           if (!allowed.has(key)) {
             Taon.error({
               status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-              message: 'Attachment ownership denied.',
+              message: t.gettext('Attachment ownership denied.'),
             });
           }
         }
@@ -392,12 +395,13 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
     @Query('readCursor') readCursor?: number,
   ): Taon.Response<boolean> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const conversation = await this.authorizedConversation(
         Number(conversationId),
         current.id,
         current.isAdmin,
+        t,
       );
       const readRepo = this.repository(TaonDirectConversationReadStateEntity);
       let state = await readRepo.findOne({
@@ -436,12 +440,13 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
     @Query('conversationId') conversationId: number,
   ): Taon.Response<boolean> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       const conversation = await this.authorizedConversation(
         Number(conversationId),
         current.id,
         current.isAdmin,
+        t,
       );
       const readRepo = this.repository(TaonDirectConversationReadStateEntity);
       let state = await readRepo.findOne({
@@ -468,7 +473,7 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
   @GET()
   unreadCount(): Taon.Response<number> {
     //#region @websqlFunc
-    return async req => {
+    return async (req, res, { t }) => {
       const current = await this.user(req);
       let conversations = [] as TaonDirectConversationEntity[];
       if (current.isAdmin) {
@@ -517,11 +522,12 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
     conversationId: number,
     userId: number,
     isAdmin: boolean,
+    t: any,
   ) {
     if (!conversationId)
       Taon.error({
         status: getStatusCode(HttpStatusEnum.BAD_REQUEST),
-        message: 'Conversation is required.',
+        message: t.gettext('Conversation is required.'),
       });
     const conversation = await this.repository(
       TaonDirectConversationEntity,
@@ -531,12 +537,12 @@ export class TaonMessengerController extends TaonBaseCrudController<TaonDirectMe
     if (!conversation)
       Taon.error({
         status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-        message: 'Conversation not found.',
+        message: t.gettext('Conversation not found.'),
       });
     if (!isAdmin && conversation.clientId !== userId) {
       Taon.error({
         status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-        message: 'Conversation access denied.',
+        message: t.gettext('Conversation access denied.'),
       });
     }
     return conversation;

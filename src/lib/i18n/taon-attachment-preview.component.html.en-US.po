@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-attachment-preview.component.html:4
+msgid "Attachment"
+msgstr ""
+
+#: src/lib/taon-attachment-preview.component.html:9
+msgid "Uploaded by [[ authorName ]]"
+msgstr ""
+
+#: src/lib/taon-attachment-preview.component.html:41
+msgid "Preview is not available for this file type."
+msgstr ""
+
+#: src/lib/taon-attachment-preview.component.html:50
+msgid "Zoom out"
+msgstr ""
+
+#: src/lib/taon-attachment-preview.component.html:52
+msgid "Zoom in"
+msgstr ""
+
+#: src/lib/taon-attachment-preview.component.html:57
+msgid "Close"
+msgstr ""
+
+#: src/lib/taon-attachment-preview.component.html:60
+msgid "Download file"
+msgstr ""

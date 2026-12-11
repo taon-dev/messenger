@@ -1,17 +1,17 @@
 <mat-card class="messenger-shell">
   <div class="messenger-heading">
     <div>
-      <h1>Messages</h1>
-      <p>Manage conversations with your clients</p>
+      <h1>{{ t.gettext('Messages') }}</h1>
+            <p>{{ t.gettext('Manage conversations with your clients') }}</p>
     </div>
   </div>
 
   <div class="messenger-layout" [class.mobile-conversation]="showConversation">
     <aside class="conversation-list">
-      <h2>Conversations</h2>
+      <h2>{{ t.gettext('Conversations') }}</h2>
       <mat-form-field appearance="outline" class="search-field">
         <mat-icon matPrefix>search</mat-icon>
-        <input matInput [(ngModel)]="search" placeholder="Search clients..." />
+        <input matInput [(ngModel)]="search" [placeholder]="t.gettext('Search clients...')" />
       </mat-form-field>
 
       <div class="conversation-list-inner">
@@ -27,19 +27,19 @@
             <span class="avatar">C{{ conversation.clientId }}</span>
             <span class="conversation-copy">
               <strong>{{ clientName(conversation) }}</strong>
-              <span>{{ conversation.lastMessagePreview || 'No messages yet.' }}</span>
+              <span>{{ conversation.lastMessagePreview || t.gettext('No messages yet.') }}</span>
             </span>
             <span class="conversation-meta">
               <time>{{ conversation.updatedAt | date:'HH:mm' }}</time>
               @if (conversation.unread) {
-                <span class="unread-badge">Unread</span>
+                <span class="unread-badge">{{ t.gettext('Unread') }}</span>
               }
             </span>
           </div>
         } @empty {
           <div class="empty-state">
             <mat-icon>forum</mat-icon>
-            <span>No conversations found.</span>
+            <span>{{ t.gettext('No conversations found.') }}</span>
           </div>
         }
       </div>
@@ -52,7 +52,7 @@
             mat-icon-button
             type="button"
             class="back-button"
-            matTooltip="Back to conversations"
+            [matTooltip]="t.gettext('Back to conversations')"
             (click)="closeConversation()">
             <mat-icon>arrow_back</mat-icon>
           </button>
@@ -62,7 +62,7 @@
             @if (conversation.clientUsername) {
               <span>@{{ conversation.clientUsername }}</span>
             } @else {
-              <span>Client conversation</span>
+              <span>{{ t.gettext('Client conversation') }}</span>
             }
           </div>
         </header>
@@ -79,7 +79,7 @@
               [class.outgoing]="message.senderType === 'administrator'">
               <div class="message-author">
                 <button type="button" class="identity-link" (click)="openUserProfile(message)">
-                  {{ message.senderName || (message.senderType === 'administrator' ? 'Agency team' : 'Client') }}
+                  {{ message.senderName || (message.senderType === 'administrator' ? t.gettext('Agency team') : t.gettext('Client')) }}
                 </button>
                 <time>{{ message.createdAt | date:'HH:mm' }}</time>
               </div>
@@ -101,7 +101,7 @@
             @if (!loading()) {
               <div class="empty-state">
                 <mat-icon>chat_bubble_outline</mat-icon>
-                <span>No messages yet.</span>
+                <span>{{ t.gettext('No messages yet.') }}</span>
               </div>
             }
           }
@@ -112,14 +112,14 @@
             <div class="pending-attachment">
               <mat-icon>attach_file</mat-icon>
               <span>{{ attachment.fileName || attachment.originalFileName || attachment.key }}</span>
-              <button mat-icon-button type="button" matTooltip="Remove attachment" (click)="removePendingAttachment(attachment)">
+              <button mat-icon-button type="button" [matTooltip]="t.gettext('Remove attachment')" (click)="removePendingAttachment(attachment)">
                 <mat-icon>close</mat-icon>
               </button>
             </div>
           }
-          <textarea matInput [(ngModel)]="draft" rows="3" placeholder="Write a message..."></textarea>
+          <textarea matInput [(ngModel)]="draft" rows="3" [placeholder]="t.gettext('Write a message...')"></textarea>
           <div class="composer-actions">
-            <label mat-icon-button matTooltip="Attach files" aria-label="Attach files">
+            <label mat-icon-button [matTooltip]="t.gettext('Attach files')" [attr.aria-label]="t.gettext('Attach files')">
               <mat-icon>attach_file</mat-icon>
               <input type="file" multiple (change)="selectAttachments($event)" />
             </label>
@@ -128,14 +128,14 @@
               [disabled]="sending() || (!draft.trim() && !pendingAttachments().length)"
               (click)="send()">
               <mat-icon>send</mat-icon>
-              {{ sending() ? 'Sending...' : 'Send message' }}
+              {{ sending() ? t.gettext('Sending...') : t.gettext('Send message') }}
             </button>
           </div>
         </div>
       } @else {
         <div class="empty-state panel-empty">
           <mat-icon>forum</mat-icon>
-          <span>Select a conversation.</span>
+          <span>{{ t.gettext('Select a conversation.') }}</span>
         </div>
       }
     </section>

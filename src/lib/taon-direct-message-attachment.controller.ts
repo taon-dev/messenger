@@ -1,4 +1,5 @@
 //#region imports
+import { Translation } from '@taon-dev/i18n/src';
 import {
   TaonAuthContextRepository,
   TaonSessionCoreGroups,
@@ -68,7 +69,11 @@ export class TaonDirectMessageAttachmentController extends TaonBaseStorageContro
     //#endregion
   }
 
-  private async authorizedConversation(conversationId: number, req: any) {
+  private async authorizedConversation(
+    conversationId: number,
+    req: ExpressRequest,
+    t?: Translation,
+  ) {
     const current = await this.current(req);
     const conversation = await this.repo(TaonDirectConversationEntity).findOne({
       where: { id: conversationId },
@@ -76,22 +81,26 @@ export class TaonDirectMessageAttachmentController extends TaonBaseStorageContro
     if (!conversation)
       Taon.error({
         status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-        message: 'Conversation not found.',
+        message:
+          t?.gettext('Conversation not found.') || 'Conversation not found.',
       });
     if (!current.isAdmin && conversation.clientId !== current.id)
       Taon.error({
         status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-        message: 'Conversation access denied.',
+        message:
+          t?.gettext('Conversation access denied.') ||
+          'Conversation access denied.',
       });
     return { conversation, current };
   }
 
   protected async beforeEachRequest({
     req,
+    t,
   }: Models.TaonCtrlBeforeEachRequestParams<TaonDirectMessageAttachmentController>): Promise<void> {
     const conversationId = Number(req.query?.conversationId);
     if (conversationId > 0)
-      await this.authorizedConversation(conversationId, req);
+      await this.authorizedConversation(conversationId, req, t);
     const key = typeof req.query?.key === 'string' ? req.query.key : '';
     if (key) {
       const attachment = await this.repo(
@@ -177,8 +186,8 @@ export class TaonDirectMessageAttachmentController extends TaonBaseStorageContro
   listAttachments(
     @Query('conversationId') conversationId: number,
   ): Taon.Response<TaonDirectMessageAttachmentEntity[]> {
-    return async req => {
-      await this.authorizedConversation(Number(conversationId), req);
+    return async (req, res, { t }) => {
+      await this.authorizedConversation(Number(conversationId), req, t);
       const messages = await this.repo(TaonDirectMessageEntity).find({
         where: { conversationId: Number(conversationId), deletedAt: null },
       });
@@ -193,14 +202,14 @@ export class TaonDirectMessageAttachmentController extends TaonBaseStorageContro
 
   @DELETE()
   removeAttachment(@Query('key') key: string): Taon.Response<boolean> {
-    return async req => {
+    return async (req, res, { t }) => {
       const attachment = await this.repo(
         TaonDirectMessageAttachmentEntity,
       ).findOne({ where: { storageKey: key } });
       if (!attachment)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-          message: 'Attachment not found.',
+          message: t.gettext('Attachment not found.'),
         });
       const message = await this.repo(TaonDirectMessageEntity).findOne({
         where: { id: attachment.messageId },
@@ -208,16 +217,17 @@ export class TaonDirectMessageAttachmentController extends TaonBaseStorageContro
       if (!message)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.NOT_FOUND),
-          message: 'Message not found.',
+          message: t.gettext('Message not found.'),
         });
       const { current } = await this.authorizedConversation(
         message.conversationId,
         req,
+        t,
       );
       if (message.senderId !== current.id)
         Taon.error({
           status: getStatusCode(HttpStatusEnum.FORBIDDEN),
-          message: 'You cannot remove another user attachment.',
+          message: t.gettext('You cannot remove another user attachment.'),
         });
       await this.repo(TaonDirectMessageAttachmentEntity).delete({
         id: attachment.id,

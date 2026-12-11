@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-direct-messages.component.html:8
+msgid "Conversation with our team"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:10
+msgid "Mark conversation as unread"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:22
+msgid "Taon Team"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:22
+msgid "You"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:24
+msgid "Administrator"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:24
+msgid "Client"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:38
+msgid "MB"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:38
+msgid "Attachment"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:48
+msgid "Start a conversation with the agency."
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:58
+msgid "Remove attachment"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:67
+msgid "Write your message..."
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:70
+msgid "Attach files"
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:78
+msgid "Sending..."
+msgstr ""
+
+#: src/lib/taon-direct-messages.component.html:78
+msgid "Send"
+msgstr ""

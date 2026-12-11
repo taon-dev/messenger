@@ -6,11 +6,19 @@ msgstr ""
 
 #: src/app.ts:221
 msgid "Example users from backend API:"
-msgstr "Przykładowi użytkownicy z serwera API"
+msgstr "Przykładowi użytkownicy z API backendu:"
+
+#: src/app.ts:257
+msgid "Home"
+msgstr "Strona główna"
+
+#: src/app.ts:452
+msgid "hello world"
+msgstr "Witaj, świecie!"
 
 #: src/app.ts:203
 msgid "Example hello world from backend API:"
-msgstr "Przykładowe witaj świecie z server-a API"
+msgstr "Przykładowa odpowiedź „Witaj, świecie!” z API backendu:"
 
 #: src/app.ts:169
 msgid "Basic app info"
@@ -26,7 +34,7 @@ msgstr "Wersja Angulara:"
 
 #: src/app.ts:172
 msgid "Taon backend:"
-msgstr "Taon server:"
+msgstr "Backend Taon:"
 
 #: src/app.ts:196
 msgid "Add new example user with random name"
@@ -34,8 +42,8 @@ msgstr "Dodaj nowego przykładowego użytkownika z losowym imieniem"
 
 #: src/app.ts:204
 msgid "hello world from backend:"
-msgstr "witaj świecie z servera:"
+msgstr "Witaj, świecie z backendu:"
 
 #: src/app.ts:212
 msgid "Copyright"
-msgstr "Wszelkie prawa zastrzeżone"
+msgstr "Prawa autorskie"

@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app.vscode.ts:10
+msgid "Messenger CLI essentials"
+msgstr ""
+
+#: src/app.vscode.ts:15
+msgid "hello world Messenger"
+msgstr ""
+
+#: src/app.vscode.ts:17
+msgid "Hello World! Messenger"
+msgstr ""
+
+#: src/app.vscode.ts:21
+msgid "hey Messenger! show platform"
+msgstr ""
+
+#: src/app.vscode.ts:24
+msgid "Messenger platform is [[ platform ]]"
+msgstr ""

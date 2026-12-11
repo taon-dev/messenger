@@ -132,7 +132,7 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP, {
               @if (item.path === '/') {
                 <mat-icon
                   aria-hidden="false"
-                  aria-label="Example home icon"
+                  [attr.aria-label]="t.gettext('Example home icon')"
                   fontIcon="home"></mat-icon>
               } @else {
                 {{ item.label }}
@@ -254,7 +254,7 @@ export class MessengerApp implements OnInit {
       ? []
       : MessengerClientRoutes.filter(r => r.path !== undefined).map(r => ({
           path: r.path === '' ? '/' : `/${r.path}`,
-          label: r.path === '' ? 'Home' : `${r.path}`,
+          label: r.path === '' ? t.gettext('Home') : `${r.path}`,
         }));
 
   readonly hello$ = this.userApiService.userController
@@ -449,7 +449,7 @@ class UserController extends TaonBaseCrudController<User> {
   @GET()
   helloWorld(): Taon.Response<string> {
     //#region @websqlFunc
-    return async (req, res) => 'hello world';
+    return async (req, res, { t }) => t.gettext('hello world');
     //#endregion
   }
 

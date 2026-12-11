@@ -8,6 +8,14 @@ msgstr ""
 msgid "Example users from backend API:"
 msgstr ""
 
+#: src/app.ts:257
+msgid "Home"
+msgstr ""
+
+#: src/app.ts:452
+msgid "hello world"
+msgstr ""
+
 #: src/app.ts:203
 msgid "Example hello world from backend API:"
 msgstr ""

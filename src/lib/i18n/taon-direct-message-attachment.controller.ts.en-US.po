@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-direct-message-attachment.controller.ts:79
+msgid "Conversation not found."
+msgstr ""
+
+#: src/lib/taon-direct-message-attachment.controller.ts:84
+msgid "Conversation access denied."
+msgstr ""
+
+#: src/lib/taon-direct-message-attachment.controller.ts:203
+msgid "Attachment not found."
+msgstr ""
+
+#: src/lib/taon-direct-message-attachment.controller.ts:211
+msgid "Message not found."
+msgstr ""
+
+#: src/lib/taon-direct-message-attachment.controller.ts:221
+msgid "You cannot remove another user attachment."
+msgstr ""

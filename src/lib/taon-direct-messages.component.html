@@ -5,9 +5,9 @@
     </span>
     <div>
       <strong>Taon Interactive Agency</strong>
-      <span>Conversation with our team</span>
+      <span>{{ t.gettext('Conversation with our team') }}</span>
     </div>
-    <button mat-icon-button type="button" matTooltip="Mark conversation as unread" (click)="markUnread()">
+    <button mat-icon-button type="button" [matTooltip]="t.gettext('Mark conversation as unread')" (click)="markUnread()">
       <mat-icon>mark_email_unread</mat-icon>
     </button>
   </header>
@@ -19,9 +19,9 @@
         <div class="message-copy">
           <div class="message-meta">
             <button type="button" class="identity-link" (click)="openUserProfile(message)">
-              {{ message.senderName || (message.senderType === 'administrator' ? 'Taon Team' : 'You') }}
+              {{ message.senderName || (message.senderType === 'administrator' ? t.gettext('Taon Team') : t.gettext('You')) }}
             </button>
-            <span>{{ message.senderRole || (message.senderType === 'administrator' ? 'Administrator' : 'Client') }}</span>
+            <span>{{ message.senderRole || (message.senderType === 'administrator' ? t.gettext('Administrator') : t.gettext('Client')) }}</span>
             <time>{{ message.createdAt | date:'HH:mm' }}</time>
           </div>
           @if (message.content) {
@@ -35,7 +35,7 @@
               <mat-icon>insert_drive_file</mat-icon>
               <span>
                 <strong>{{ attachment.fileName }}</strong>
-                <small>{{ attachment.sizeBytes ? (attachment.sizeBytes / 1048576 | number:'1.1-1') + ' MB' : 'Attachment' }}</small>
+                <small>{{ attachment.sizeBytes ? (attachment.sizeBytes / 1048576 | number:'1.1-1') + ' ' + t.gettext('MB') : t.gettext('Attachment') }}</small>
               </span>
               <mat-icon>open_in_new</mat-icon>
             </button>
@@ -45,7 +45,7 @@
     } @empty {
       <div class="empty-state">
         <mat-icon>chat_bubble_outline</mat-icon>
-        <span>Start a conversation with the agency.</span>
+        <span>{{ t.gettext('Start a conversation with the agency.') }}</span>
       </div>
     }
   </div>
@@ -55,7 +55,7 @@
       <div class="pending-attachment">
         <mat-icon>attach_file</mat-icon>
         <span>{{ attachment.fileName || attachment.originalFileName || attachment.key }}</span>
-        <button mat-icon-button type="button" matTooltip="Remove attachment" (click)="removePendingAttachment(attachment)">
+        <button mat-icon-button type="button" [matTooltip]="t.gettext('Remove attachment')" (click)="removePendingAttachment(attachment)">
           <mat-icon>close</mat-icon>
         </button>
       </div>
@@ -64,10 +64,10 @@
       matInput
       [(ngModel)]="draft"
       rows="3"
-      placeholder="Write your message..."
+      [placeholder]="t.gettext('Write your message...')"
       (keydown.enter)="onEnter($event)"></textarea>
     <div class="composer-actions">
-      <label mat-icon-button matTooltip="Attach files" aria-label="Attach files">
+      <label mat-icon-button [matTooltip]="t.gettext('Attach files')" [attr.aria-label]="t.gettext('Attach files')">
         <mat-icon>attach_file</mat-icon>
         <input type="file" multiple (change)="selectAttachments($event)" />
       </label>
@@ -75,7 +75,7 @@
         mat-flat-button
         [disabled]="sending() || (!draft.trim() && !pendingAttachments().length)"
         (click)="send()">
-        {{ sending() ? 'Sending...' : 'Send' }}
+        {{ sending() ? t.gettext('Sending...') : t.gettext('Send') }}
         <mat-icon>send</mat-icon>
       </button>
     </div>

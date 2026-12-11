@@ -2,23 +2,26 @@
 import { Utils } from 'tnp-core/src';
 import { CommandType, executeCommand } from 'tnp-helpers/src';
 import type { ExtensionContext } from 'vscode';
+import { Translation } from '@taon-dev/i18n/src';
+import { Taon } from 'taon/src';
 //#endregion
 
-const group = 'Messenger CLI essentials';
+const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
+const group = t.gettext('Messenger CLI essentials');
 
 export const commands: CommandType[] = (
   [
     {
-      title: 'hello world Messenger',
+      title: t.gettext('hello world Messenger'),
       exec: ({ vscode }) => {
-        vscode.window.showInformationMessage('Hello World! Messenger');
+        vscode.window.showInformationMessage(t.gettext('Hello World! Messenger'));
       },
     },
     {
-      title: 'hey Messenger! show platform',
+      title: t.gettext('hey Messenger! show platform'),
       exec: ({ vscode }) => {
         vscode.window.showInformationMessage(
-          `Messenger platform is "${process.platform}"`,
+          t.gettext('Messenger platform is [[ platform ]]', { platform: process.platform }),
         );
       },
     },

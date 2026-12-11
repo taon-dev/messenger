@@ -7,6 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { Translation } from '@taon-dev/i18n/src';
+import { Taon } from 'taon/src';
 //#endregion
 
 export interface TaonAttachmentPreviewData {
@@ -27,6 +29,9 @@ export interface TaonAttachmentPreviewData {
   styleUrl: './taon-attachment-preview.component.scss',
 })
 export class TaonAttachmentPreviewDialogComponent implements OnInit {
+  private readonly translation = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
+  readonly t = this.translation.for(this);
+
   readonly data = inject<TaonAttachmentPreviewData>(MAT_DIALOG_DATA);
 
   readonly dialogRef = inject(MatDialogRef<TaonAttachmentPreviewDialogComponent>);
@@ -64,7 +69,7 @@ export class TaonAttachmentPreviewDialogComponent implements OnInit {
         parsedUrl.pathname,
       )
     ) {
-      throw new Error('Attachment preview URL is not authorized.');
+      throw new Error(this.t.gettext('Attachment preview URL is not authorized.'));
     }
     return this.sanitizer.bypassSecurityTrustResourceUrl(parsedUrl.toString());
   }
@@ -78,14 +83,14 @@ export class TaonAttachmentPreviewDialogComponent implements OnInit {
         window.location.origin,
       );
       if (url.origin !== window.location.origin)
-        throw new Error('Text preview must use the current origin.');
+        throw new Error(this.t.gettext('Text preview must use the current origin.'));
       const response = await fetch(url, { credentials: 'same-origin' });
       if (!response.ok)
-        throw new Error(`Text preview failed with status ${response.status}.`);
+        throw new Error(this.t.gettext('Text preview failed with status [[ status ]]', { status: response.status }));
       this.textContent.set(await response.text());
     } catch (error) {
       this.error.set(
-        error instanceof Error ? error.message : 'Unable to preview this file.',
+        error instanceof Error ? error.message : this.t.gettext('Unable to preview this file.'),
       );
     } finally {
       this.loading.set(false);

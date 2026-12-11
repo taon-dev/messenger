@@ -12,6 +12,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { Translation } from '@taon-dev/i18n/src';
+import { Taon } from 'taon/src';
 import { catchError, exhaustMap, of, switchMap, timer } from 'rxjs';
 
 import type { TaonDirectConversationEntity } from './taon-direct-conversation.entity';
@@ -43,6 +45,9 @@ import { TaonUserProfileDialogComponent } from './taon-user-profile.component';
   providers: [TaonMessengerApiService],
 })
 export class TaonDirectMessagesComponent implements OnInit {
+  private readonly translation = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
+  readonly t = this.translation.for(this);
+
   private readonly api = inject(TaonMessengerApiService);
 
   readonly messages = signal<TaonDirectMessageEntity[]>([]);
@@ -91,9 +96,13 @@ export class TaonDirectMessagesComponent implements OnInit {
       });
     } catch (error) {
       console.error(error);
-      this.snackBar.open('Unable to load user profile.', 'Close', {
+      this.snackBar.open(
+        this.t.gettext('Unable to load user profile.'),
+        this.t.gettext('Close'),
+        {
         duration: 3000,
-      });
+        },
+      );
     }
   }
 

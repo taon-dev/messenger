@@ -5,20 +5,22 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
-import { MatIconModule } from '@angular/material/icon';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { Translation } from '@taon-dev/i18n/src';
 import { catchError, EMPTY, of, Subject, switchMap, timer } from 'rxjs';
+import { Taon } from 'taon/src';
 
+import { TaonAttachmentPreviewDialogComponent } from './taon-attachment-preview.component';
 import type { TaonDirectConversationEntity } from './taon-direct-conversation.entity';
 import type { TaonDirectMessageEntity } from './taon-direct-message.entity';
 import { TaonMessengerApiService } from './taon-messenger-api.service';
-import { TaonAttachmentPreviewDialogComponent } from './taon-attachment-preview.component';
 import { TaonUserProfileDialogComponent } from './taon-user-profile.component';
 //#endregion
 
@@ -51,6 +53,13 @@ type TaonConversationSummary = TaonDirectConversationEntity & {
   providers: [TaonMessengerApiService],
 })
 export class TaonMessengerBackofficeComponent implements OnInit {
+  private readonly translation = Translation.for(
+    Taon.__FILE_RELATIVE_PATH,
+    Taon.LANG_IMPORT_MAP,
+  );
+
+  readonly t = this.translation.for(this);
+
   private readonly api = inject(TaonMessengerApiService);
 
   readonly conversations = signal<TaonConversationSummary[]>([]);
@@ -77,7 +86,8 @@ export class TaonMessengerBackofficeComponent implements OnInit {
 
   private readonly snackBar = inject(MatSnackBar);
 
-  private readonly selectedConversation$ = new Subject<TaonConversationSummary | null>();
+  private readonly selectedConversation$ =
+    new Subject<TaonConversationSummary | null>();
 
   ngOnInit() {
     this.api
@@ -149,7 +159,12 @@ export class TaonMessengerBackofficeComponent implements OnInit {
   }
 
   clientName(conversation: TaonConversationSummary): string {
-    return conversation.clientName || `Client #${conversation.clientId}`;
+    return (
+      conversation.clientName ||
+      this.t.gettext('Client [[ clientId ]]', {
+        clientId: conversation.clientId,
+      })
+    );
   }
 
   openAttachment(attachment: any) {
@@ -183,9 +198,13 @@ export class TaonMessengerBackofficeComponent implements OnInit {
       });
     } catch (error) {
       console.error(error);
-      this.snackBar.open('Unable to load user profile.', 'Close', {
-        duration: 3000,
-      });
+      this.snackBar.open(
+        this.t.gettext('Unable to load user profile.'),
+        this.t.gettext('Close'),
+        {
+          duration: 3000,
+        },
+      );
     }
   }
 

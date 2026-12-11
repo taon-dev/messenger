@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-messenger-backoffice.component.html:4
+msgid "Messages"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:5
+msgid "Manage conversations with your clients"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:11
+msgid "Conversations"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:14
+msgid "Search clients..."
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:30
+#: src/lib/taon-messenger-backoffice.component.html:104
+msgid "No messages yet."
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:35
+msgid "Unread"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:42
+msgid "No conversations found."
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:55
+msgid "Back to conversations"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:65
+msgid "Client conversation"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:82
+msgid "Agency team"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:82
+msgid "Client"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:115
+msgid "Remove attachment"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:120
+msgid "Write a message..."
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:122
+msgid "Attach files"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:131
+msgid "Sending..."
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:131
+msgid "Send message"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.html:138
+msgid "Select a conversation."
+msgstr ""

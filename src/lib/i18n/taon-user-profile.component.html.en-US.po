@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-user-profile.component.html:1
+msgid "User profile"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:6
+msgid "Unknown user"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:15
+msgid "Username"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:15
+msgid "Copy username"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:18
+msgid "Name"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:18
+msgid "Copy name"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:21
+#: src/lib/taon-user-profile.component.html:30
+msgid "Email"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:21
+msgid "Copy email"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:24
+msgid "Telephone"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:24
+msgid "Copy telephone"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:33
+msgid "Call"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:35
+msgid "Copy all"
+msgstr ""
+
+#: src/lib/taon-user-profile.component.html:36
+msgid "Close"
+msgstr ""

@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-messenger-backoffice.component.ts:157
+msgid "Client [[ clientId ]]"
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.ts:192
+msgid "Unable to load user profile."
+msgstr ""
+
+#: src/lib/taon-messenger-backoffice.component.ts:193
+msgid "Close"
+msgstr ""
